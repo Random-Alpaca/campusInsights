@@ -1,0 +1,26 @@
+{
+	"title": "all uuid",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_uuid": "2335"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg",
+				"sections_uuid"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "dent",
+			"sections_avg": 83.5,
+			"sections_uuid": "2335"
+		}
+	]
+}

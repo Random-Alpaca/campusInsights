@@ -1,0 +1,16 @@
+{
+	"title": "columns empty",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_uuid": "22*"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [],
+			"ORDER": "sections_dept"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

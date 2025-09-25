@@ -1,0 +1,13 @@
+{
+	"title": "no options",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_uuid": "22*"
+			}
+		},
+		"OPTIONS": {}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

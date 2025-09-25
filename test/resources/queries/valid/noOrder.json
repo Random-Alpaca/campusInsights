@@ -1,0 +1,68 @@
+{
+	"title": "noOrder",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"LT": {
+						"sections_avg": 50
+					}
+				},
+				{
+					"GT": {
+						"sections_avg": 49
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_title",
+				"sections_avg"
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_title": "stat&comp ap val",
+			"sections_avg": 49.47
+		},
+		{
+			"sections_title": "stat&comp ap val",
+			"sections_avg": 49.47
+		},
+		{
+			"sections_title": "resdnt prp study",
+			"sections_avg": 49.17
+		},
+		{
+			"sections_title": "wtr treat&wst mg",
+			"sections_avg": 49.25
+		},
+		{
+			"sections_title": "financial acctng",
+			"sections_avg": 49.07
+		},
+		{
+			"sections_title": "intr biometrics",
+			"sections_avg": 49.14
+		},
+		{
+			"sections_title": "hist 1500 - 20 c",
+			"sections_avg": 49.15
+		},
+		{
+			"sections_title": "intro acad writ",
+			"sections_avg": 49.73
+		},
+		{
+			"sections_title": "intro acad writ",
+			"sections_avg": 49.86
+		},
+		{
+			"sections_title": "dif calc phys ap",
+			"sections_avg": 49.95
+		}
+	]
+}

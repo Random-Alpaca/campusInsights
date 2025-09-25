@@ -1,0 +1,361 @@
+{
+	"title": "all title",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_title": "*science"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg",
+				"sections_title"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 62.54,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 62.54,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 65.24,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 65.24,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 69.1,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 69.1,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 69.19,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 69.19,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 69.35,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 69.35,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 69.57,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 69.57,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 69.58,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 69.58,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 70.39,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 70.39,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 70.78,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 70.78,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 70.83,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 70.83,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 71.61,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 71.61,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 71.67,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 71.67,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 71.99,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 71.99,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 72.14,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 72.14,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 72.24,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 72.24,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 72.5,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 72.5,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 72.6,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 72.6,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 72.73,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 72.73,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 74.2,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 74.2,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 74.22,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 74.22,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 75,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 75,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 75.93,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 75.93,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 77.26,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "apbi",
+			"sections_avg": 77.26,
+			"sections_title": "weed science"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 77.88,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 77.88,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 78.47,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 78.47,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 78.73,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 78.73,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 79.08,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 79.08,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 79.17,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "psyc",
+			"sections_avg": 79.17,
+			"sections_title": "cog neuroscience"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 79.33,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 79.33,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 79.92,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "isci",
+			"sections_avg": 79.92,
+			"sections_title": "mdls in science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 81.31,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 81.31,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 81.73,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 81.73,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 84.82,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 84.82,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 84.99,
+			"sections_title": "bldg science"
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 84.99,
+			"sections_title": "bldg science"
+		}
+	]
+}

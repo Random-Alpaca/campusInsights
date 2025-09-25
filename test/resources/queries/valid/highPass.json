@@ -1,0 +1,40 @@
+{
+	"title": "high pass",
+	"input": {
+		"WHERE": {
+			"GT": {
+				"sections_pass": 2500
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "engl",
+			"sections_avg": 71.51
+		},
+		{
+			"sections_dept": "engl",
+			"sections_avg": 71.71
+		},
+		{
+			"sections_dept": "engl",
+			"sections_avg": 71.91
+		},
+		{
+			"sections_dept": "engl",
+			"sections_avg": 72.91
+		},
+		{
+			"sections_dept": "engl",
+			"sections_avg": 73.17
+		}
+	]
+}

@@ -1,0 +1,48 @@
+{
+	"title": "less seven",
+	"input": {
+		"WHERE": {
+			"LT": {
+				"sections_avg": 7
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avg",
+				"sections_dept"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_avg": 0,
+			"sections_dept": "lfs"
+		},
+		{
+			"sections_avg": 0,
+			"sections_dept": "lfs"
+		},
+		{
+			"sections_avg": 0,
+			"sections_dept": "frst"
+		},
+		{
+			"sections_avg": 1,
+			"sections_dept": "wood"
+		},
+		{
+			"sections_avg": 4,
+			"sections_dept": "busi"
+		},
+		{
+			"sections_avg": 4,
+			"sections_dept": "busi"
+		},
+		{
+			"sections_avg": 4.5,
+			"sections_dept": "fopr"
+		}
+	]
+}

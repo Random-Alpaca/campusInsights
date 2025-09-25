@@ -1,0 +1,18 @@
+{
+	"title": "number options",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_Uuid": "22*"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				5,3,2
+			],
+			"ORDER": "sections_uuid"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

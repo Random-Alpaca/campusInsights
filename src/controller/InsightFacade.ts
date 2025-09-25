@@ -19,14 +19,7 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		
-		if(query === null || query === undefined){
-			throw new InsightError("Query is null or undefined");
-		}
-		if(query.constructor !== Object){
-			throw new InsightError("Query is an empty object");
-		}
-
+		// TODO: Remove this once you implement the methods!
 		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
 	}
 

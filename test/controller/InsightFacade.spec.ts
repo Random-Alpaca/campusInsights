@@ -5,8 +5,8 @@ import {
 	InsightResult,
 	NotFoundError,
 	ResultTooLargeError,
-} from "../../../c0_jxue816/src/controller/IInsightFacade";
-import InsightFacade from "../../../c0_jxue816/src/controller/InsightFacade";
+} from "../../../project_team084/src/controller/IInsightFacade";
+import InsightFacade from "../../../project_team084/src/controller/InsightFacade";
 import { clearDisk, getContentFromArchives, loadTestQuery } from "../TestUtil";
 
 import { expect, use } from "chai";
@@ -59,9 +59,8 @@ describe("InsightFacade", function () {
 
 		it("should reject with an empty dataset id", async function () {
 			try {
-				const result = await facade.addDataset("", sections, InsightDatasetKind.Sections);
+				await facade.addDataset("", sections, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 			}
@@ -69,48 +68,39 @@ describe("InsightFacade", function () {
 
 		it("should reject with an underscore only dataset id", async function () {
 			try {
-				const result = await facade.addDataset("_", sections, InsightDatasetKind.Sections);
+				await facade.addDataset("_", sections, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
 		it("should reject with an underscore dataset id", async function () {
 			try {
-				const result = await facade.addDataset("CPSC_110", sections, InsightDatasetKind.Sections);
+				await facade.addDataset("CPSC_110", sections, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
 		it("should reject with a whitespace dataset id", async function () {
 			try {
-				const result = await facade.addDataset(" ", sections, InsightDatasetKind.Sections);
+				await facade.addDataset(" ", sections, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
 		it("should successfully add a valid dataset", async function () {
-			try {
-				const result = await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
-				expect(result).to.have.members(["course125"]);
-				console.log(result);
-			} catch (err) {
-				expect.fail("should not have thrown!");
-				console.log(err);
-			}
+			const result = await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
+			expect(result).to.have.members(["course125"]);
 		});
 		it("should reject adding the same dataset twice", async function () {
 			try {
 				const result = await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
 				const result2 = await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
-				expect.fail("should have thrown!");
 				console.log(result);
 				console.log(result2);
+				expect.fail("should have thrown!");
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 				console.log(err);
@@ -122,8 +112,8 @@ describe("InsightFacade", function () {
 				const result = await facade.addDataset("classes", sections, InsightDatasetKind.Sections);
 				expect(result).to.have.members(["course125", "classes"]);
 			} catch (err) {
-				expect.fail("should not have thrown!");
 				console.log(err);
+				expect.fail("should not have thrown!");
 			}
 		});
 		it("should succesfully add to a dataset with one valid", async function () {
@@ -131,15 +121,14 @@ describe("InsightFacade", function () {
 				const result = await facade.addDataset("course125", oneValid, InsightDatasetKind.Sections);
 				expect(result).to.have.members(["course125"]);
 			} catch (err) {
-				expect.fail("should not have thrown!");
 				console.log(err);
+				expect.fail("should not have thrown!");
 			}
 		});
 		it("should reject adding to an invalid dataset", async function () {
 			try {
-				const result = await facade.addDataset("course125", notValidText, InsightDatasetKind.Sections);
+				await facade.addDataset("course125", notValidText, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 				console.log(err);

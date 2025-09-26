@@ -1,0 +1,2672 @@
+{
+	"title": "validWildFandE",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_title": "*rth*"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_title",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 57
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 61
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 64.83
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 66.55
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 66.63
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 66.64
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 66.67
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 66.68
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 66.75
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 67.16
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 67.25
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 67.3
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 67.3
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 67.38
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 67.38
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 67.57
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 67.68
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 67.68
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 67.84
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 68.25
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 68.25
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 68.29
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 68.3
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 68.45
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 68.48
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 68.49
+		},
+		{
+			"sections_title": "state of earth",
+			"sections_avg": 68.55
+		},
+		{
+			"sections_title": "state of earth",
+			"sections_avg": 68.55
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 68.63
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 68.69
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 68.75
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 68.75
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 68.76
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 68.88
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 68.99
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 69.06
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 69.43
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 69.43
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 69.76
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 69.84
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 69.84
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 69.85
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 69.87
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 69.99
+		},
+		{
+			"sections_title": "dinosaurs' earth",
+			"sections_avg": 70.01
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 70.01
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 70.05
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 70.05
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 70.14
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 70.14
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 70.27
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 70.29
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 70.3
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 70.33
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 70.33
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 70.34
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 70.34
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 70.43
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 70.46
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 70.49
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 70.58
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 70.61
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 70.62
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 70.64
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 70.69
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 70.72
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 70.77
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 70.78
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 70.79
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 70.81
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 70.82
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 70.88
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 70.89
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 70.89
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71.02
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 71.07
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 71.07
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71.1
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71.15
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 71.31
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 71.31
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 71.48
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71.48
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71.53
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 71.54
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 71.58
+		},
+		{
+			"sections_title": "state of earth",
+			"sections_avg": 71.66
+		},
+		{
+			"sections_title": "state of earth",
+			"sections_avg": 71.66
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71.73
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 71.8
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71.82
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 71.84
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 71.86
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71.86
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 71.86
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 71.86
+		},
+		{
+			"sections_title": "state of earth",
+			"sections_avg": 71.9
+		},
+		{
+			"sections_title": "state of earth",
+			"sections_avg": 71.9
+		},
+		{
+			"sections_title": "dinosaurs' earth",
+			"sections_avg": 71.91
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 71.94
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 71.96
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.01
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 72.04
+		},
+		{
+			"sections_title": "dinosaurs' earth",
+			"sections_avg": 72.08
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 72.08
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.12
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.13
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 72.18
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 72.28
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 72.34
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 72.34
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 72.35
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 72.37
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.42
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 72.44
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 72.44
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.46
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.49
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.51
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.54
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 72.55
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.56
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 72.57
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.59
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.59
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.62
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.63
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 72.73
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.74
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.76
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.76
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 72.76
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 72.77
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 72.8
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.82
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 72.84
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 72.84
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.84
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.84
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 72.88
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 72.89
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.95
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.95
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 72.98
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 73
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 73.01
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.01
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 73.01
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.04
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.04
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.05
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 73.07
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.1
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.12
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 73.13
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 73.14
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 73.14
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 73.14
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 73.15
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.17
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 73.19
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 73.19
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 73.21
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 73.21
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.23
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 73.24
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 73.24
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 73.33
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 73.34
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.35
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.38
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.39
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.41
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.41
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 73.43
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.44
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 73.45
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 73.5
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 73.5
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.5
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.53
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 73.55
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.56
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 73.58
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 73.58
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 73.6
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.63
+		},
+		{
+			"sections_title": "dinosaurs' earth",
+			"sections_avg": 73.65
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.68
+		},
+		{
+			"sections_title": "renl pharthrptcs",
+			"sections_avg": 73.69
+		},
+		{
+			"sections_title": "renl pharthrptcs",
+			"sections_avg": 73.69
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 73.71
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.72
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 73.79
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 73.8
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.84
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.87
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 73.89
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 73.9
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 74.03
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 74.03
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.04
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.06
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 74.06
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 74.07
+		},
+		{
+			"sections_title": "dinosaurs' earth",
+			"sections_avg": 74.13
+		},
+		{
+			"sections_title": "dinosaurs' earth",
+			"sections_avg": 74.13
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.16
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 74.19
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.19
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 74.19
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.21
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.25
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 74.26
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 74.26
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.28
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.3
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 74.31
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 74.33
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 74.33
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.36
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.47
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.48
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.49
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.49
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.53
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 74.56
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 74.56
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.56
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.6
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.6
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 74.62
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 74.62
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 74.62
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.68
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 74.68
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.72
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.73
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.75
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 74.76
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 74.76
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 74.79
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.8
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 74.83
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.85
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 74.86
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 74.9
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.93
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 74.93
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 74.95
+		},
+		{
+			"sections_title": "earth sci eng",
+			"sections_avg": 74.95
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 75
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 75.01
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 75.02
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 75.02
+		},
+		{
+			"sections_title": "dinosaurs' earth",
+			"sections_avg": 75.1
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 75.2
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 75.22
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 75.24
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 75.27
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 75.31
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 75.34
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 75.34
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 75.35
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 75.35
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 75.35
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 75.38
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 75.4
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 75.4
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 75.49
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 75.49
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 75.49
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 75.51
+		},
+		{
+			"sections_title": "mesozoic earth",
+			"sections_avg": 75.52
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 75.6
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 75.6
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 75.6
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 75.6
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 75.6
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 75.62
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 75.73
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 75.73
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 75.74
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 75.78
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 75.8
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 75.81
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 75.82
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 75.82
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 75.83
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 75.88
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 75.93
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 75.93
+		},
+		{
+			"sections_title": "state of earth",
+			"sections_avg": 75.93
+		},
+		{
+			"sections_title": "state of earth",
+			"sections_avg": 75.93
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 75.93
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 75.96
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 75.96
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 76
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 76
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 76.03
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 76.03
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 76.09
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 76.09
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 76.11
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 76.11
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 76.15
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 76.18
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 76.18
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 76.2
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 76.33
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 76.35
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 76.37
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 76.42
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 76.44
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 76.44
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 76.48
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 76.49
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 76.5
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 76.5
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 76.5
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 76.52
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 76.52
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 76.54
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 76.61
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 76.62
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 76.62
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 76.63
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 76.63
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 76.76
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 76.77
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 76.99
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 77.11
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 77.12
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 77.13
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 77.13
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 77.13
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 77.13
+		},
+		{
+			"sections_title": "orth&cr-fac ii",
+			"sections_avg": 77.2
+		},
+		{
+			"sections_title": "orth&cr-fac ii",
+			"sections_avg": 77.2
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 77.32
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 77.32
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 77.36
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 77.36
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 77.37
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 77.43
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 77.46
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 77.46
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 77.5
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 77.5
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 77.5
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 77.5
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 77.55
+		},
+		{
+			"sections_title": "computer earth",
+			"sections_avg": 77.55
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 77.6
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 77.6
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 77.73
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 77.73
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 77.74
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 77.76
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 77.76
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 77.76
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 77.78
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 77.79
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 77.79
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 77.91
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 77.91
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 77.93
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 77.94
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 78
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 78
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 78.1
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 78.16
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 78.42
+		},
+		{
+			"sections_title": "renl pharthrptcs",
+			"sections_avg": 78.47
+		},
+		{
+			"sections_title": "renl pharthrptcs",
+			"sections_avg": 78.47
+		},
+		{
+			"sections_title": "earth dams",
+			"sections_avg": 78.5
+		},
+		{
+			"sections_title": "earth dams",
+			"sections_avg": 78.5
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 78.55
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 78.55
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 78.59
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 78.59
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 78.6
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 78.62
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 78.63
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 78.66
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 78.69
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 78.69
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 78.69
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 78.7
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 78.76
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 78.77
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 78.8
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 78.8
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 78.81
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 78.81
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 78.88
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 78.88
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 78.93
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 78.93
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 78.98
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 78.98
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 79.16
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 79.16
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79.25
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 79.29
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 79.29
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 79.32
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79.33
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 79.38
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 79.42
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79.5
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79.53
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 79.61
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79.61
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79.61
+		},
+		{
+			"sections_title": "fluid earth",
+			"sections_avg": 79.67
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79.71
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 79.71
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 79.71
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 79.72
+		},
+		{
+			"sections_title": "orth&cr-fac iii",
+			"sections_avg": 79.75
+		},
+		{
+			"sections_title": "orth&cr-fac iii",
+			"sections_avg": 79.75
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 79.83
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 79.83
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79.83
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 79.83
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 79.94
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 80.08
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 80.13
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 80.13
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 80.19
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 80.19
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 80.24
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 80.35
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 80.36
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 80.38
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 80.46
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 80.46
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 80.5
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 80.5
+		},
+		{
+			"sections_title": "orth&cr-fac ii",
+			"sections_avg": 80.5
+		},
+		{
+			"sections_title": "orth&cr-fac ii",
+			"sections_avg": 80.5
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 80.52
+		},
+		{
+			"sections_title": "earth&its rsrces",
+			"sections_avg": 80.52
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 80.52
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 80.57
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 80.58
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 80.71
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 80.71
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 80.85
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 80.85
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 80.86
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 80.86
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 80.88
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 80.88
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 80.9
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 80.9
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 81
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 81
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.06
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 81.07
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 81.07
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.21
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 81.28
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 81.28
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.31
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 81.35
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.38
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.4
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.45
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.47
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.55
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 81.62
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 81.62
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.73
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 81.78
+		},
+		{
+			"sections_title": "erth&life th tme",
+			"sections_avg": 81.78
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 81.81
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 81.81
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 81.98
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 82.04
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 82.06
+		},
+		{
+			"sections_title": "heaven & earth",
+			"sections_avg": 82.06
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 82.13
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 82.2
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 82.2
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 82.32
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 82.32
+		},
+		{
+			"sections_title": "earth&solar sys",
+			"sections_avg": 82.38
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 82.4
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 82.4
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 82.42
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 82.42
+		},
+		{
+			"sections_title": "earth dams",
+			"sections_avg": 82.43
+		},
+		{
+			"sections_title": "earth dams",
+			"sections_avg": 82.43
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 82.55
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 82.57
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 82.6
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 82.78
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 82.94
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 83
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 83
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 83.15
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 83.15
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 83.19
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 83.21
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 83.21
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 83.21
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 83.23
+		},
+		{
+			"sections_title": "the solid earth",
+			"sections_avg": 83.23
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 83.25
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 83.27
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 83.27
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 83.33
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 83.33
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 83.38
+		},
+		{
+			"sections_title": "orth&cr-fac i",
+			"sections_avg": 83.4
+		},
+		{
+			"sections_title": "orth&cr-fac i",
+			"sections_avg": 83.4
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 83.42
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 83.67
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 83.73
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 83.76
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 83.93
+		},
+		{
+			"sections_title": "earth&planet sci",
+			"sections_avg": 83.93
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 84.04
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 84.04
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 84.06
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 84.2
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 84.2
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 84.26
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 84.29
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 84.29
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 84.3
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 84.3
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 84.36
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 84.36
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 84.57
+		},
+		{
+			"sections_title": "field mtd earth",
+			"sections_avg": 84.57
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 84.59
+		},
+		{
+			"sections_title": "observing earth",
+			"sections_avg": 84.66
+		},
+		{
+			"sections_title": "observing earth",
+			"sections_avg": 84.66
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 84.67
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 84.67
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 84.72
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 84.85
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 84.88
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 84.92
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 84.97
+		},
+		{
+			"sections_title": "northcoast peo",
+			"sections_avg": 84.97
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 85
+		},
+		{
+			"sections_title": "ortho biomech",
+			"sections_avg": 85
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 85.07
+		},
+		{
+			"sections_title": "solid earth sci",
+			"sections_avg": 85.1
+		},
+		{
+			"sections_title": "solid earth sci",
+			"sections_avg": 85.1
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 85.23
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 85.3
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 85.36
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 85.38
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 85.38
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 85.4
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 85.4
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 85.58
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 85.76
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 85.81
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 85.85
+		},
+		{
+			"sections_title": "mech erth quake",
+			"sections_avg": 86
+		},
+		{
+			"sections_title": "mech erth quake",
+			"sections_avg": 86
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 86
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 86
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 86.07
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 86.07
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 86.3
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 86.35
+		},
+		{
+			"sections_title": "catastroph earth",
+			"sections_avg": 86.37
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 86.39
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 86.39
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 86.47
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 86.52
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 86.55
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 86.55
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 86.67
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 86.7
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 86.7
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 86.75
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 86.75
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 86.8
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 86.8
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 86.8
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 86.87
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 86.88
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 86.95
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 87.09
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 87.1
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 87.17
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 87.29
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 87.31
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 87.38
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 87.5
+		},
+		{
+			"sections_title": "orth&cr-fac i",
+			"sections_avg": 87.5
+		},
+		{
+			"sections_title": "orth&cr-fac i",
+			"sections_avg": 87.5
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 87.57
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 87.57
+		},
+		{
+			"sections_title": "phys earth&plnts",
+			"sections_avg": 87.57
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 87.75
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 87.85
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 88
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 88.08
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 88.14
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 88.2
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 88.2
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 88.3
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 88.32
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 88.35
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 88.35
+		},
+		{
+			"sections_title": "orth&cr-fac i",
+			"sections_avg": 88.5
+		},
+		{
+			"sections_title": "orth&cr-fac i",
+			"sections_avg": 88.5
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 88.6
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 88.6
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 88.67
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 88.79
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 89
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 89
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 89
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 89.17
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 89.21
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 89.36
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 89.36
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 89.38
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 89.38
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 89.54
+		},
+		{
+			"sections_title": "fourth-year russ",
+			"sections_avg": 89.54
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 89.58
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 89.62
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 89.7
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 89.7
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 89.76
+		},
+		{
+			"sections_title": "birth meaning",
+			"sections_avg": 89.76
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 89.9
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 89.9
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 90
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 90.15
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 90.56
+		},
+		{
+			"sections_title": "lab expl earth",
+			"sections_avg": 90.62
+		},
+		{
+			"sections_title": "mech erth quake",
+			"sections_avg": 90.75
+		},
+		{
+			"sections_title": "mech erth quake",
+			"sections_avg": 90.75
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 91
+		},
+		{
+			"sections_title": "adv field earth",
+			"sections_avg": 91
+		},
+		{
+			"sections_title": "mech erth quake",
+			"sections_avg": 91.5
+		},
+		{
+			"sections_title": "mech erth quake",
+			"sections_avg": 91.5
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 92
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 92
+		},
+		{
+			"sections_title": "solid earth sci",
+			"sections_avg": 92.5
+		},
+		{
+			"sections_title": "solid earth sci",
+			"sections_avg": 92.5
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 92.88
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 92.88
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 93.56
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 93.56
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 93.58
+		},
+		{
+			"sections_title": "cad algrthm i cr",
+			"sections_avg": 93.58
+		}
+	]
+}

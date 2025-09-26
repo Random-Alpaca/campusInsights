@@ -1,0 +1,19 @@
+{
+	"title": "wrong set",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"ubc_dept": "CPSC"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"ubc_dept",
+				"ubc_avg"
+			],
+			"ORDER": "ubc_avg"
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

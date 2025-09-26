@@ -1,0 +1,19 @@
+{
+	"title": "empty order",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_Uuid": "22*"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg"
+			],
+			"ORDER": ""
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

@@ -1,0 +1,553 @@
+{
+	"title": "or gt fail gt audit",
+	"input": {
+		"WHERE": {
+			"OR": [
+				{
+					"GT": {
+						"sections_fail": 200
+					}
+				},
+				{
+					"GT": {
+						"sections_audit": 5
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "musc",
+			"sections_avg": 60.04
+		},
+		{
+			"sections_dept": "musc",
+			"sections_avg": 60.04
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 63.33
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 64.55
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 64.73
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 64.94
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 65.38
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 65.99
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 67.24
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 67.26
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 67.42
+		},
+		{
+			"sections_dept": "micb",
+			"sections_avg": 67.66
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 68.2
+		},
+		{
+			"sections_dept": "geob",
+			"sections_avg": 68.69
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 68.72
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 68.77
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 68.77
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 68.98
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 69.3
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 69.41
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 69.54
+		},
+		{
+			"sections_dept": "ital",
+			"sections_avg": 69.84
+		},
+		{
+			"sections_dept": "micb",
+			"sections_avg": 69.97
+		},
+		{
+			"sections_dept": "japn",
+			"sections_avg": 70.12
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 70.22
+		},
+		{
+			"sections_dept": "span",
+			"sections_avg": 70.38
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 70.77
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 71.14
+		},
+		{
+			"sections_dept": "span",
+			"sections_avg": 71.57
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 71.78
+		},
+		{
+			"sections_dept": "fren",
+			"sections_avg": 73.4
+		},
+		{
+			"sections_dept": "musc",
+			"sections_avg": 73.44
+		},
+		{
+			"sections_dept": "comm",
+			"sections_avg": 73.86
+		},
+		{
+			"sections_dept": "geob",
+			"sections_avg": 74.04
+		},
+		{
+			"sections_dept": "chin",
+			"sections_avg": 74.04
+		},
+		{
+			"sections_dept": "fren",
+			"sections_avg": 74.73
+		},
+		{
+			"sections_dept": "japn",
+			"sections_avg": 75.16
+		},
+		{
+			"sections_dept": "stat",
+			"sections_avg": 75.37
+		},
+		{
+			"sections_dept": "comm",
+			"sections_avg": 75.65
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 76
+		},
+		{
+			"sections_dept": "mine",
+			"sections_avg": 76.19
+		},
+		{
+			"sections_dept": "cons",
+			"sections_avg": 76.21
+		},
+		{
+			"sections_dept": "cons",
+			"sections_avg": 76.21
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 76.83
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 76.83
+		},
+		{
+			"sections_dept": "germ",
+			"sections_avg": 76.99
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 77
+		},
+		{
+			"sections_dept": "comm",
+			"sections_avg": 77.05
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 77.36
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 77.65
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 77.93
+		},
+		{
+			"sections_dept": "germ",
+			"sections_avg": 78.54
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 78.63
+		},
+		{
+			"sections_dept": "germ",
+			"sections_avg": 79.45
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 79.64
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 79.64
+		},
+		{
+			"sections_dept": "germ",
+			"sections_avg": 80.04
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 80.29
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 80.29
+		},
+		{
+			"sections_dept": "spph",
+			"sections_avg": 80.53
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_avg": 80.81
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 81.09
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 82.56
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 82.67
+		},
+		{
+			"sections_dept": "spph",
+			"sections_avg": 82.95
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 82.95
+		},
+		{
+			"sections_dept": "spph",
+			"sections_avg": 83.49
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 83.86
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_avg": 84.09
+		},
+		{
+			"sections_dept": "educ",
+			"sections_avg": 84.14
+		},
+		{
+			"sections_dept": "educ",
+			"sections_avg": 84.14
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 84.38
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 84.38
+		},
+		{
+			"sections_dept": "soci",
+			"sections_avg": 84.44
+		},
+		{
+			"sections_dept": "soci",
+			"sections_avg": 84.44
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 84.5
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 84.5
+		},
+		{
+			"sections_dept": "cnto",
+			"sections_avg": 84.59
+		},
+		{
+			"sections_dept": "cnto",
+			"sections_avg": 84.6
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 84.71
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 84.83
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85.13
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85.14
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85.14
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85.14
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85.56
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85.56
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85.58
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85.6
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85.6
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85.67
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85.73
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85.78
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85.8
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 86
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 86
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 86.19
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 86.89
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 87
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 87
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 87.03
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 87.14
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 87.26
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 87.4
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 88
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 88
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 88.2
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 88.25
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 88.5
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 88.57
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 88.79
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 89.5
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 89.67
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 89.96
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 89.96
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 90.53
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 90.53
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 90.8
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 90.8
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 91
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 91
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 91.22
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 91.22
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 91.4
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 93.33
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 93.33
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 94
+		},
+		{
+			"sections_dept": "aanb",
+			"sections_avg": 94.44
+		},
+		{
+			"sections_dept": "aanb",
+			"sections_avg": 94.44
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 95
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 95
+		}
+	]
+}

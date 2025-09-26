@@ -1,0 +1,654 @@
+{
+	"title": "Great Equal 85 Wildcard Start",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"OR": [
+						{
+							"EQ": {
+								"sections_avg": 85
+							}
+						},
+						{
+							"GT": {
+								"sections_avg": 85
+							}
+						}
+					]
+				},
+				{
+					"IS": {
+						"sections_dept": "*a"
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.05
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.05
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.08
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.08
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.15
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.15
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.15
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.15
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 85.24
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 85.24
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 85.3
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 85.3
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.33
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.33
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.35
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.35
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.38
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.38
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.38
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.38
+		},
+		{
+			"sections_dept": "bapa",
+			"sections_avg": 85.4
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.4
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.4
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 85.41
+		},
+		{
+			"sections_dept": "ba",
+			"sections_avg": 85.49
+		},
+		{
+			"sections_dept": "ba",
+			"sections_avg": 85.49
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 85.5
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 85.5
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.53
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.53
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 85.73
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 85.73
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.76
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 85.76
+		},
+		{
+			"sections_dept": "ba",
+			"sections_avg": 85.77
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 85.79
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 85.83
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 85.83
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.83
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.83
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.84
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.84
+		},
+		{
+			"sections_dept": "ba",
+			"sections_avg": 85.9
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.92
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.92
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.92
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.92
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.97
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 85.97
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 86.05
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 86.05
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 86.11
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 86.11
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.15
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.18
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.18
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.18
+		},
+		{
+			"sections_dept": "ba",
+			"sections_avg": 86.18
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.21
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.21
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 86.24
+		},
+		{
+			"sections_dept": "asia",
+			"sections_avg": 86.24
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.25
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.27
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.3
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.3
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.31
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.31
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86.33
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86.33
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.33
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.33
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.38
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.38
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86.4
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86.4
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.46
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.46
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.53
+		},
+		{
+			"sections_dept": "ba",
+			"sections_avg": 86.53
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.54
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.57
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.57
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.59
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.59
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.6
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.62
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.62
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.73
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.73
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86.8
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 86.82
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86.83
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86.83
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86.86
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 86.86
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.92
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 86.92
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 87
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 87
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 87.08
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 87.08
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 87.17
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.21
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.21
+		},
+		{
+			"sections_dept": "ba",
+			"sections_avg": 87.24
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.4
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.4
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 87.51
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 87.51
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.55
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.55
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 87.6
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 87.6
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 87.69
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 87.69
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 87.7
+		},
+		{
+			"sections_dept": "bama",
+			"sections_avg": 87.7
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.75
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.75
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 87.78
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 87.78
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 87.83
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 87.83
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.96
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 87.96
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 88
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 88
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 88.33
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 88.33
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 88.45
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 88.45
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 88.47
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 88.47
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 88.5
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 88.67
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 88.67
+		},
+		{
+			"sections_dept": "visa",
+			"sections_avg": 89
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 89
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 89
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 89.05
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 89.05
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 89.76
+		},
+		{
+			"sections_dept": "spha",
+			"sections_avg": 89.76
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 90.71
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 90.71
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 91
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 91
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 92
+		},
+		{
+			"sections_dept": "bota",
+			"sections_avg": 92
+		}
+	]
+}

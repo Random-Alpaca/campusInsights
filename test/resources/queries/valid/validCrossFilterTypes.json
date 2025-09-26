@@ -1,0 +1,69 @@
+{
+	"title": "validCrossFilterTypes",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"GT": {
+						"sections_avg": 93
+					}
+				},
+				{
+					"IS": {
+						"sections_dept": "cpsc"
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_title",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_title": "honours thesis",
+			"sections_avg": 93.38
+		},
+		{
+			"sections_title": "honours thesis",
+			"sections_avg": 93.38
+		},
+		{
+			"sections_title": "honours thesis",
+			"sections_avg": 93.5
+		},
+		{
+			"sections_title": "honours thesis",
+			"sections_avg": 93.5
+		},
+		{
+			"sections_title": "thry of automata",
+			"sections_avg": 94
+		},
+		{
+			"sections_title": "thry of automata",
+			"sections_avg": 94
+		},
+		{
+			"sections_title": "computl ling 1",
+			"sections_avg": 94.5
+		},
+		{
+			"sections_title": "computl ling 1",
+			"sections_avg": 94.5
+		},
+		{
+			"sections_title": "m.sc major essay",
+			"sections_avg": 95
+		},
+		{
+			"sections_title": "m.sc major essay",
+			"sections_avg": 95
+		}
+	]
+}

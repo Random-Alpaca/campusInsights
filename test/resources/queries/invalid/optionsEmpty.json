@@ -1,0 +1,24 @@
+{
+	"title": "optionsEmpty",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"LT": {
+						"sections_avg": 50
+					}
+				},
+				{
+					"GT": {
+						"sections_avg": 49
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": []
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

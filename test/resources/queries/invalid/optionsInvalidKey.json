@@ -1,0 +1,26 @@
+{
+	"title": "optionsInvalidKey",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"LT": {
+						"sections_avg": 50
+					}
+				},
+				{
+					"GT": {
+						"sections_avg": 49
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_avgg"
+			]
+		}
+	},
+	"errorExpected": true,
+	"expected": "InsightError"
+}

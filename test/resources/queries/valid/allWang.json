@@ -1,0 +1,71 @@
+{
+	"title": "all wang",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_instructor": "*wang"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg",
+				"sections_instructor"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 72.31,
+			"sections_instructor": "chong, kevin kim wang"
+		},
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 72.79,
+			"sections_instructor": "chong, kevin kim wang"
+		},
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 74.3,
+			"sections_instructor": "chong, kevin kim wang"
+		},
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 74.84,
+			"sections_instructor": "chong, kevin kim wang"
+		},
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 76.39,
+			"sections_instructor": "chong, kevin kim wang"
+		},
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 76.59,
+			"sections_instructor": "chong, kevin kim wang"
+		},
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 76.87,
+			"sections_instructor": "chong, kevin kim wang"
+		},
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 77.2,
+			"sections_instructor": "chong, kevin kim wang"
+		},
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 78.95,
+			"sections_instructor": "chong, kevin kim wang"
+		},
+		{
+			"sections_dept": "crwr",
+			"sections_avg": 79,
+			"sections_instructor": "chong, kevin kim wang"
+		}
+	]
+}

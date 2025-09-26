@@ -1,0 +1,19 @@
+{
+	"title": "emptyWithNumericalString",
+	"input": {
+		"WHERE": {
+			"IS": {
+				"sections_dept": "50"
+			}
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": []
+}

@@ -1,0 +1,953 @@
+{
+	"title": "exact match 85",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"EQ": {
+						"sections_avg": 85
+					}
+				},
+				{
+					"IS": {
+						"sections_dept": "*"
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "zool",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "zool",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "udes",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "udes",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "thtr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "thtr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "thtr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "thtr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "thtr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "thtr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "spph",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "spph",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "sowk",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "sowk",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "sowk",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "rsot",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "rsot",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "rsot",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "rmes",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "rmes",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "rhsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "poli",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "poli",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "poli",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "poli",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "phys",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "phth",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "phth",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "phar",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "phar",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "phar",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "phar",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "phar",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "path",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "path",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "path",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "path",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "path",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "path",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "obst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "nurs",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "nurs",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "nurs",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "nrsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "musc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "musc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mtrl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mrne",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mrne",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mine",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mine",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "micb",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "micb",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "medi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "medi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "medi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "medi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "medg",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "medg",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mech",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mech",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mech",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mech",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mech",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mech",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "mech",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "math",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "lled",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "ling",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "ling",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "libr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "libr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "libr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "libr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "libr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "law",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "kin",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "japn",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "hunu",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "hunu",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "hist",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "hist",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "hist",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "germ",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "geog",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "gbpr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "gbpr",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "frst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "food",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "food",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "fnh",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "fnh",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "fnh",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "fnh",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "fnh",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "etec",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "epse",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eosc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eece",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eece",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eece",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eece",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eece",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eece",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eece",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "econ",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "eced",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dhyg",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dhyg",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dent",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dent",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dent",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dent",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dent",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dent",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dent",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dent",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "dent",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cpsc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "comm",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "comm",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "comm",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "comm",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "comm",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "comm",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cnrs",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cnrs",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cnps",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cnps",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "cnps",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "civl",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "chil",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "chem",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "chbe",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "ccst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "ccst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "ccst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "ccst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "ccst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "ccst",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "caps",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "caps",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bmeg",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "biol",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bioc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bioc",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "basm",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bams",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bams",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bafi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bafi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bafi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bafi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "bafi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "audi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "audi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "audi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "audi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "audi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "audi",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "arch",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "arch",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "arch",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "anth",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "anth",
+			"sections_avg": 85
+		},
+		{
+			"sections_dept": "adhe",
+			"sections_avg": 85
+		}
+	]
+}

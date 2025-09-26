@@ -1,0 +1,46 @@
+{
+	"title": "and two ors",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"OR": [
+						{
+							"GT": {
+								"sections_avg": 97
+							}
+						},
+						{
+							"LT": {
+								"sections_avg": 5
+							}
+						}
+					]
+				},
+				{
+					"GT": {
+						"sections_pass": 50
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"sections_dept",
+				"sections_avg"
+			],
+			"ORDER": "sections_avg"
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"sections_dept": "spph",
+			"sections_avg": 98.98
+		},
+		{
+			"sections_dept": "spph",
+			"sections_avg": 98.98
+		}
+	]
+}

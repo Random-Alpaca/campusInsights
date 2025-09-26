@@ -19,6 +19,20 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
+		if(!query || query === null || query === "") {                                //Copilot suggested !query condition
+			throw new InsightError("Query is null or empty");
+		}
+		if(!query.hasOwnProperty("WHERE") || !query.hasOwnProperty("OPTIONS")) {      //Copilot suggested conditions
+			throw new InsightError("Query is missing WHERE or OPTIONS");
+		}
+		if(Object.keys(query).length !== 2) {                                         //Copilot suggested condition
+			throw new InsightError("Query has extra properties");
+		}
+		
+
+
+
+
 		// TODO: Remove this once you implement the methods!
 		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
 	}

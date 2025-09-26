@@ -5,8 +5,8 @@ import {
 	InsightResult,
 	NotFoundError,
 	ResultTooLargeError,
-} from "../../../c0_jxue816/src/controller/IInsightFacade";
-import InsightFacade from "../../../c0_jxue816/src/controller/InsightFacade";
+} from "../../../project_team084/src/controller/IInsightFacade";
+import InsightFacade from "../../../project_team084/src/controller/InsightFacade";
 import { clearDisk, getContentFromArchives, loadTestQuery } from "../TestUtil";
 
 import { expect, use } from "chai";

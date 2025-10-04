@@ -1,72 +1,139 @@
 import JSZIP from "jszip";
 import { InsightError } from "./IInsightFacade";
-class DataManager {
+import { field } from "./queryType";
+export class DataManager {
     private name: string;
     private data: course[];
+    private zip = new JSZIP();
 
+    // requires name as string for dataset ID
+    // construct an empty DataManager
     constructor(name: string) {
         this.name = name;
-        this.data = [];
+        this.data =[];
     }
+
+    // get the name of the dataset
     public getName(): string {
         return this.name;
     }
+
+    // get all the courses in the dataset as course objects
     public getData(): course[] {
         return this.data;
     }
-    public addData(content: string): Promise<void> {
-        const zip = new JSZIP();
-        return zip.loadAsync(content, { base64: true }).then((unzipped) => {
-            const filePromises: Promise<void>[] = [];
-            unzipped.forEach((relativePath, file) => {
-                if (!file.dir && relativePath.endsWith(".json")) {
-                    const filePromise = file.async("string").then((fileContent) => {
-                        try {
-                            const jsonData = JSON.parse(fileContent);
-                            if (Array.isArray(jsonData)) {
-                                jsonData.forEach((entry) => {
-                                    if (this.isValidCourse(entry)) {
-                                        const courseEntry = new course(
-                                            entry.Avg,
-                                            entry.Pass,
-                                            entry.Fail,
-                                            entry.Audit,
-                                            entry.Year,
-                                            entry.Dept,
-                                            entry.Id,
-                                            entry.Title,
-                                            entry.Instructor,
-                                            entry.uuid
-                                        );
-                                        this.data.push(courseEntry);
-                                    }
-                                });
-                            }
-                        } catch (e) {
-                            // Invalid JSON, skip this file
-                            throw new InsightError("Invalid JSON file");
-                        }             });
-                    filePromises.push(filePromise);
+
+    // requires content as base64 string
+    // returns a promise that resolves to an array of course objects
+    // or rejects with an InsightError if the content is invalid
+    public async addData(content: string): Promise<course[]> {
+        try {
+            // content is already base64
+            await this.zip.loadAsync(content, { base64: true });
+
+            // only iterate files inside course/
+            const courseFiles = Object.keys(this.zip.files).filter(name => name.startsWith("course/"));
+
+            for (const filename of courseFiles) {
+                const file = this.zip.files[filename];
+                if (file.dir) continue;
+
+                try {
+                    const text = await file.async("string");
+
+                    // Try JSON parse
+                    try {
+                        const parsed = JSON.parse(text);
+                        this.data.push(...this.addCourse(parsed));
+                        console.log(" Parsed file:", filename, parsed);
+                    } catch {
+                        console.warn(" Skipped non-JSON file:", filename);
+                    }
+                } catch (err) {
+                    console.error("Error reading file:", filename, err);
                 }
-            });
-            return Promise.all(filePromises).then(() => {});
-        });
+            }
+
+            
+            return this.data;
+
+        } catch (err) {
+            console.error(" Failed to unzip base64 content:", err);
+            // reject the promise
+            throw err;
+        }
     }
+
+    // doesn't do anything for now
     public isValidCourse(entry: any): boolean {
-
+        return true;
     }
-    public isValidContent(content: string): Promise<boolean> {
+    
+
+    // requires parsed as any (the result of JSON.parse)
+    // returns an array of course objects
+    public addCourse(parsed: any): course[] {    
+
+        if (!parsed.result || !Array.isArray(parsed.result)) {
+            return []; // Return empty array if no valid courses
+        }
+
+        return parsed.result.map((entry: any) =>
+        new course(
+            entry.Avg,
+            entry.Pass,
+            entry.Fail,
+            entry.Audit,
+            Number(entry.Year),
+            entry.Subject,
+            String(entry.Course),
+            entry.Title,
+            entry.Professor,
+            String(entry.id) // numeric → string
+        )
+    );
     }
 
-
+    //doesn't do anything for now
     public setData(data: course[]): void {
         this.data = data;
     }
 
-    //course("Cpsc",0,0,null),gt ls,is, eq 
-    public findCourse(c: course[],atribute: string, options: string, value: any): course[] {
-        return course[];
-    }   
+    // requires atribute as string and value as string 
+    // returns an array of course objects that compare to the value, accounted for wildcards if necessary
+    public findCourseSfield(atribute: string,option: string, value: string): course[] {
+        if (typeof value !== "string") {
+            throw new InsightError("Value must be a string for string fields");
+        }
+        return this.data.filter((course) => {
+            const courseValue = (course as any)[atribute];
+             if (option === "IS" && typeof courseValue === "string") {
+                // Handle wildcard matching
+                const regex = new RegExp("^" + value.replace(/\*/g, ".*") + "$");
+                return regex.test(courseValue);
+            }
+            return false;
+        });   
+    }
+
+    // requires atribute as string and value as number
+    // returns an array of course objects that compare to the value based on the option (GT, LT, EQ)
+    public findCourseNfield(atribute: string,option: string, value: number): course[] {
+        if(typeof value !== "number") {
+            throw new InsightError("Value must be a number for number fields");
+        }
+        return this.data.filter((course) => {
+            const courseValue = (course as any)[atribute];
+                if (option === "GT" && typeof courseValue === "number") {
+                    return courseValue > value;
+                } else if (option === "LT" && typeof courseValue === "number") {
+                    return courseValue < value;
+                } else if (option === "EQ" && typeof courseValue === "number") {
+                    return courseValue === value;
+                }
+                return false;
+        });   
+    }
     
 }
 class course{

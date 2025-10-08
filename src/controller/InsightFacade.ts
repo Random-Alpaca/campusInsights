@@ -19,21 +19,30 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		if(!query || query === null || query === "") {                                //Copilot suggested !query condition
+		if(!query || query === null || query === "" || typeof query !== "object") {    //Copilot suggested !query condition
 			throw new InsightError("Query is null or empty");
 		}
+		const queryObject : object = query as object;
 		if(!query.hasOwnProperty("WHERE") || !query.hasOwnProperty("OPTIONS")) {      //Copilot suggested conditions
 			throw new InsightError("Query is missing WHERE or OPTIONS");
 		}
 		if(Object.keys(query).length !== 2) {                                         //Copilot suggested condition
 			throw new InsightError("Query has extra properties");
 		}
+
+		const queryWhere : object = (queryObject as any).WHERE;						  //Copilot suggested casting
+		const queryOptions : object = (queryObject as any).OPTIONS;					  //Copilot suggested casting
 		
+		const filteredData: InsightResult[] = await this.filterProcessStep(queryWhere);
+		const sortedData: InsightResult[] = await this.sortStep(filteredData, query);
+		return sortedData;
 
+	}
 
-
-
-		// TODO: Remove this once you implement the methods!
+	private async filterProcessStep(query: object): Promise<InsightResult[]> {
+		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
+	}
+	private async sortStep(data: InsightResult[], query: unknown): Promise<InsightResult[]> {
 		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
 	}
 

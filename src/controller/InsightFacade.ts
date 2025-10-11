@@ -31,15 +31,17 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		const queryWhere : object = (queryObject as any).WHERE;						  //Copilot suggested casting
-		const queryOptions : object = (queryObject as any).OPTIONS;					  //Copilot suggested casting
-		
-		const filteredData: InsightResult[] = await this.filterProcessStep(queryWhere);
+		const queryOptions : object = (queryObject as any).OPTIONS;	 				  //Copilot suggested casting
+		const dataObjects : object[] = [];  								// TODO: I have no clue what goes here
+
+		const filteredData: InsightResult[] = await this.filterProcessStep(queryWhere, dataObjects);
 		const sortedData: InsightResult[] = await this.sortStep(filteredData, query);
 		return sortedData;
 
 	}
 
-	private async filterProcessStep(query: object): Promise<InsightResult[]> {
+	private async filterProcessStep(query: object, listofData: object[]): Promise<InsightResult[]> {
+		
 		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
 	}
 	private async sortStep(data: InsightResult[], query: unknown): Promise<InsightResult[]> {

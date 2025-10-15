@@ -1,4 +1,5 @@
 import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import fs from "fs-extra";
 
 /**
  * This is the main programmatic entry point for the project.
@@ -30,11 +31,13 @@ export default class InsightFacade implements IInsightFacade {
 			throw new InsightError("Query has extra properties");
 		}
 
+
 		const queryWhere : object = (queryObject as any).WHERE;						  //Copilot suggested casting
 		const queryOptions : object = (queryObject as any).OPTIONS;	 				  //Copilot suggested casting
-		const dataObjects : object[] = [];  								// TODO: I have no clue what goes here
 
-		const filteredData: object[] = await this.filterProcessStep(queryWhere, dataObjects, "section");
+		const dataObjects : object[] = JSON.parse(fs.readFileSync("./data/ubc.json", "utf-8"));
+
+		const filteredData: object[] = await this.filterProcessStep(queryWhere, dataObjects, "sections");
 		const sortedData: object[] = await this.selectStep(filteredData, queryOptions);
 		const sortedDataFinal: object[] = await this.sortStep(sortedData, queryOptions);
 		return sortedDataFinal as InsightResult[];

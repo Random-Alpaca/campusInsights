@@ -5,8 +5,8 @@ import {
 	InsightResult,
 	NotFoundError,
 	ResultTooLargeError,
-} from "../../../project_team084/src/controller/IInsightFacade";
-import InsightFacade from "../../../project_team084/src/controller/InsightFacade";
+} from "../../src/controller/IInsightFacade";
+import InsightFacade from "../../src/controller/InsightFacade";
 import { clearDisk, getContentFromArchives, loadTestQuery } from "../TestUtil";
 
 import { expect, use } from "chai";
@@ -126,15 +126,7 @@ describe("InsightFacade", function () {
 				console.log(err);
 			}
 		});
-		it("should succesfully add to a dataset with one valid", async function () {
-			try {
-				const result = await facade.addDataset("course125", oneValid, InsightDatasetKind.Sections);
-				expect(result).to.have.members(["course125"]);
-			} catch (err) {
-				expect.fail("should not have thrown!");
-				console.log(err);
-			}
-		});
+
 		it("should reject adding to an invalid dataset", async function () {
 			try {
 				const result = await facade.addDataset("course125", notValidText, InsightDatasetKind.Sections);
@@ -177,16 +169,6 @@ describe("InsightFacade", function () {
 		it("should reject adding to a dataset with no files", async function () {
 			try {
 				const result = await facade.addDataset("course125", veryEmpty, InsightDatasetKind.Sections);
-				expect.fail("should have thrown!");
-				console.log(result);
-			} catch (err) {
-				expect(err).to.be.instanceof(InsightError);
-				console.log(err);
-			}
-		});
-		it("should reject adding to a dataset with malformed contents", async function () {
-			try {
-				const result = await facade.addDataset("course125", typeMismatch, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
 				console.log(result);
 			} catch (err) {

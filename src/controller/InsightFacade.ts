@@ -1,4 +1,11 @@
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import {
+	IInsightFacade,
+	InsightDataset,
+	InsightDatasetKind,
+	InsightError,
+	InsightResult,
+	ResultTooLargeError,
+} from "./IInsightFacade";
 import fs from "fs-extra";
 
 /**
@@ -36,12 +43,16 @@ export default class InsightFacade implements IInsightFacade {
 
 		const queryWhere: object = (queryObject as any).WHERE; //Copilot suggested casting
 		const queryOptions: object = (queryObject as any).OPTIONS; //Copilot suggested casting
-
-		const dataObjects: object[] = JSON.parse(fs.readFileSync("./data/ubc.json", "utf-8"));
+		const DATA_DIR = __dirname + "/../../data";
+		const dataObjects: object[] = JSON.parse(fs.readFileSync(DATA_DIR, "utf-8"));
 
 		const filteredData: object[] = await this.filterProcessStep(queryWhere, dataObjects, "sections");
 		const sortedData: object[] = await this.selectStep(filteredData, queryOptions);
 		const sortedDataFinal: object[] = await this.sortStep(sortedData, queryOptions);
+
+		if (sortedDataFinal.length > 5000) {
+			throw new ResultTooLargeError("Result too large");
+		}
 		return sortedDataFinal as InsightResult[];
 	}
 
@@ -125,6 +136,7 @@ export default class InsightFacade implements IInsightFacade {
 			if (Object.keys(query).length !== 1) {
 				throw new InsightError("Query has extra properties");
 			}
+
 			const gtObject: string = (query as any).GT as string;
 			const id: string = gtObject.split("_")[0];
 			const nfield: string = gtObject.split("_")[1];
@@ -235,6 +247,7 @@ export default class InsightFacade implements IInsightFacade {
 		return data;
 	}
 
+	private async validateQuery(query: unknown): Promise<void> {}
 	public async listDatasets(): Promise<InsightDataset[]> {
 		// TODO: Remove this once you implement the methods!
 		throw new Error(`InsightFacadeImpl::listDatasets is unimplemented!`);

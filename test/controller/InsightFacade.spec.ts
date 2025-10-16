@@ -34,7 +34,6 @@ describe("InsightFacade", function () {
 	let noCourseFolder: string;
 	let folderWithPDF: string;
 
-
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("pair.zip");
@@ -196,31 +195,28 @@ describe("InsightFacade", function () {
 				console.log(err);
 			}
 		});
-		it ("DataManager should reject if file contain result invalid structure(not an array)", async function () {
+		it("DataManager should reject if file contain result invalid structure(not an array)", async function () {
 			try {
 				const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
-				await newManager.parsingIntoSection({result: {}});
+				await newManager.parsingIntoSection({ result: {} });
 				expect.fail("should have thrown!");
-			}
-			catch (err) {
+			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
-		it ("DataManager should reject if course folder doesn't exist)", async function () {
+		it("DataManager should reject if course folder doesn't exist)", async function () {
 			try {
 				const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
 				await newManager.loadFolder(veryEmpty);
 				expect.fail("should have thrown!");
-			}
-			catch (err) {
+			} catch (err) {
 				expect(err);
 			}
 		});
-		it ("DataManager should pass if course folder does exist)", async function () {
-				const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
-				const result = await newManager.loadFolder(oneValid);
-				expect(typeof result === "object");
-
+		it("DataManager should pass if course folder does exist)", async function () {
+			const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
+			const result = await newManager.loadFolder(oneValid);
+			expect(typeof result === "object");
 		});
 	});
 

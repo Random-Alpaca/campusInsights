@@ -66,6 +66,7 @@ export default class InsightFacade implements IInsightFacade {
 	// return promise object that contains an array of query results
 	// throw InsightError when query is invalid or when the result too large
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
+		const theQuery: any = this.validateAndParseQuery(query);
 		if (!query || query === null || query === "" || typeof query !== "object") {
 			//Copilot suggested !query condition
 			throw new InsightError("Query is null or empty");
@@ -79,13 +80,20 @@ export default class InsightFacade implements IInsightFacade {
 			//Copilot suggested condition
 			throw new InsightError("Query has extra properties");
 		}
+		// Check if the dataset exists
+		const datasetList = await this.listDatasets();
 
-		const queryWhere: object = (queryObject as any).WHERE; //Copilot suggested casting
-		const queryOptions: object = (queryObject as any).OPTIONS; //Copilot suggested casting
-		const DATA_DIR = __dirname + "/../../data";
-		const dataObjects: object[] = JSON.parse(fs.readFileSync(DATA_DIR, "utf-8"));
-
-		const filteredData: object[] = await this.filterProcessStep(queryWhere, dataObjects, "sections");
+		const queryWhere: object = theQuery.WHERE;
+		const queryOptions: object = theQuery.OPTIONS;
+		const thisSet = this.getDatasetIdFromQuery(theQuery);
+		const DATA_DIR = __dirname + "/../../data" + "/" + thisSet + ".json";
+		let dataObjects: object[] = [];
+		try {
+			dataObjects = JSON.parse(fs.readFileSync(DATA_DIR, "utf-8"));
+		} catch (err) {
+			throw new InsightError("Dataset not found");
+		}
+		const filteredData: object[] = await this.filterProcessStep(queryWhere, dataObjects, thisSet);
 		const sortedData: object[] = await this.selectStep(filteredData, queryOptions);
 		const sortedDataFinal: object[] = await this.sortStep(sortedData, queryOptions);
 
@@ -95,7 +103,7 @@ export default class InsightFacade implements IInsightFacade {
 		return sortedDataFinal as InsightResult[];
 	}
 
-	private async filterProcessStep(query: object, listofData: object[], currentSet: string): Promise<object[]> {
+	private async filterProcessStep(query: any, listofData: object[], currentSet: string): Promise<object[]> {
 		const inProcess: object[] = listofData;
 
 		if (typeof query !== "object") {
@@ -105,19 +113,21 @@ export default class InsightFacade implements IInsightFacade {
 			return listofData;
 		}
 		if (
-			!query.hasOwnProperty("AND") ||
-			!query.hasOwnProperty("OR") ||
-			!query.hasOwnProperty("IS") ||
-			!query.hasOwnProperty("NOT") ||
-			!query.hasOwnProperty("GT") ||
-			!query.hasOwnProperty("LT") ||
-			!query.hasOwnProperty("EQ")
+			!(
+				query.hasOwnProperty("AND") ||
+				query.hasOwnProperty("OR") ||
+				query.hasOwnProperty("IS") ||
+				query.hasOwnProperty("NOT") ||
+				query.hasOwnProperty("GT") ||
+				query.hasOwnProperty("LT") ||
+				query.hasOwnProperty("EQ")
+			)
 		) {
 			throw new InsightError("Query WHERE has invalid filter");
 		}
 		if (query.hasOwnProperty("AND")) {
-			if (Object.keys(query).length !== 2) {
-				throw new InsightError("Query has extra properties");
+			if (Object.keys(query.AND).length !== 2) {
+				throw new InsightError("Query has extra properties AND");
 			}
 			const andArray: object[] = (query as any).AND;
 			const waitingArray: object[] = await this.filterProcessStep(andArray[0], inProcess, currentSet);
@@ -125,8 +135,8 @@ export default class InsightFacade implements IInsightFacade {
 			return finalArray;
 		}
 		if (query.hasOwnProperty("OR")) {
-			if (Object.keys(query).length !== 2) {
-				throw new InsightError("Query has extra properties");
+			if (Object.keys(query.OR).length !== 2) {
+				throw new InsightError("Query has extra properties OR");
 			}
 			const orArray: object[] = (query as any).OR;
 			const waitingArray1: object[] = await this.filterProcessStep(orArray[0], inProcess, currentSet);
@@ -135,13 +145,13 @@ export default class InsightFacade implements IInsightFacade {
 			return finalArray;
 		}
 		if (query.hasOwnProperty("IS")) {
-			if (Object.keys(query).length !== 1) {
-				throw new InsightError("Query has extra properties");
+			if (Object.keys(query.IS).length !== 1) {
+				throw new InsightError("Query has extra properties IS");
 			}
-			const isObject: string = (query as any).IS as string;
+			const isObject: string = (query as any).IS.keys[0] as string;
 			const id: string = isObject.split("_")[0];
 			const sfield: string = isObject.split("_")[1];
-			if (id === undefined || sfield === undefined) {
+			if (id === undefined || sfield === undefined || id !== currentSet) {
 				throw new InsightError("Invalid field");
 			}
 			for (const current of inProcess) {
@@ -161,7 +171,7 @@ export default class InsightFacade implements IInsightFacade {
 			return inProcess;
 		}
 		if (query.hasOwnProperty("NOT")) {
-			if (Object.keys(query).length !== 1) {
+			if (Object.keys(query.NOT).length !== 1) {
 				throw new InsightError("Query has extra properties");
 			}
 			const intQuery: object = (query as any).NOT;
@@ -172,11 +182,11 @@ export default class InsightFacade implements IInsightFacade {
 			return inProcess;
 		}
 		if (query.hasOwnProperty("GT")) {
-			if (Object.keys(query).length !== 1) {
+			if (Object.keys(query.GT).length !== 1) {
 				throw new InsightError("Query has extra properties");
 			}
 
-			const gtObject: string = (query as any).GT as string;
+			const gtObject: string = (query as any).GT.keys[0] as string;
 			const id: string = gtObject.split("_")[0];
 			const nfield: string = gtObject.split("_")[1];
 			if (id === undefined || nfield === undefined || id !== currentSet) {
@@ -195,10 +205,10 @@ export default class InsightFacade implements IInsightFacade {
 			return inProcess;
 		}
 		if (query.hasOwnProperty("EQ")) {
-			if (Object.keys(query).length !== 1) {
+			if (Object.keys(query.EQ).length !== 1) {
 				throw new InsightError("Query has extra properties");
 			}
-			const eqObject: string = (query as any).EQ as string;
+			const eqObject: string = (query as any).EQ.keys[0] as string;
 			const id: string = eqObject.split("_")[0];
 			const nfield: string = eqObject.split("_")[1];
 			if (id === undefined || nfield === undefined || id !== currentSet) {
@@ -217,10 +227,10 @@ export default class InsightFacade implements IInsightFacade {
 			return inProcess;
 		}
 		if (query.hasOwnProperty("LT")) {
-			if (Object.keys(query).length !== 1) {
+			if (Object.keys(query.LT).length !== 1) {
 				throw new InsightError("Query has extra properties");
 			}
-			const eqObject: string = (query as any).EQ as string;
+			const eqObject: string = (query as any).EQ.keys[0] as string;
 			const id: string = eqObject.split("_")[0];
 			const nfield: string = eqObject.split("_")[1];
 			if (id === undefined || nfield === undefined || id !== currentSet) {
@@ -240,6 +250,73 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		return inProcess;
+	}
+	// AI helper functions to validate and parse the query
+	private validateAndParseQuery(query: unknown): any {
+		if (!query || typeof query !== "object") {
+			throw new InsightError("Invalid query format");
+		}
+
+		const q = query as any;
+
+		if (!q.WHERE || !q.OPTIONS) {
+			throw new InsightError("Query must have WHERE and OPTIONS");
+		}
+
+		if (!q.OPTIONS.COLUMNS || !Array.isArray(q.OPTIONS.COLUMNS) || q.OPTIONS.COLUMNS.length === 0) {
+			throw new InsightError("COLUMNS must be a non-empty array");
+		}
+
+		// Validate column format and dataset consistency
+		const datasetIds = new Set<string>();
+		for (const column of q.OPTIONS.COLUMNS) {
+			if (typeof column !== "string" || !column.includes("_")) {
+				throw new InsightError("Invalid column format");
+			}
+			const datasetId = column.split("_")[0];
+			datasetIds.add(datasetId);
+		}
+
+		if (datasetIds.size > 1) {
+			throw new InsightError("Query cannot reference multiple datasets");
+		}
+
+		this.validateFilter(q.WHERE);
+
+		return {
+			WHERE: q.WHERE,
+			OPTIONS: {
+				COLUMNS: q.OPTIONS.COLUMNS,
+				ORDER: q.OPTIONS.ORDER,
+			},
+		};
+	}
+
+	private validateFilter(filter: any): void {
+		if (!filter || typeof filter !== "object") {
+			return; // Empty WHERE is allowed
+		}
+
+		const keys = Object.keys(filter);
+		if (keys.length === 0) {
+			return; // Empty filter is valid
+		}
+
+		if (keys.length > 1) {
+			throw new InsightError("Filter can only have one key at top level");
+		}
+
+		const key = keys[0];
+		const validFilters = ["AND", "OR", "NOT", "GT", "LT", "EQ", "IS"];
+
+		if (!validFilters.includes(key)) {
+			throw new InsightError(`Invalid filter: ${key}`);
+		}
+	}
+
+	private getDatasetIdFromQuery(query: any): string {
+		const firstColumn = query.OPTIONS.COLUMNS[0];
+		return firstColumn.split("_")[0];
 	}
 	private async selectStep(data: object[], filter: unknown): Promise<object[]> {
 		const postProcess: object[] = [];
@@ -286,7 +363,6 @@ export default class InsightFacade implements IInsightFacade {
 		return data;
 	}
 
-	private async validateQuery(query: unknown): Promise<void> {}
 	public async listDatasets(): Promise<InsightDataset[]> {
 		try {
 			await fs.ensureDir(DATA_DIR);
@@ -387,6 +463,5 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		return false;
-	
 	}
 }

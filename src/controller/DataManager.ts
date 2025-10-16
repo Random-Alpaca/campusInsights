@@ -18,7 +18,6 @@ export class DataManager {
 	// return promise object that contains the folder named courses
 	// throw InsightError when no courses folder found
 	public async loadFolder(data: string): Promise<JSZip> {
-  
 		const zip = new JSZip();
 		const loadedZip = await zip.loadAsync(data, { base64: true });
 
@@ -48,30 +47,25 @@ export class DataManager {
 	//zip file when decompress need to have a courses folder with all the section ex: cpsc310, math100,etc
 	//return promise object that doesn't need to return as the sections will hold everything
 	public async readZip(content: string): Promise<void> {
-    try {
-		const loadedFolder = await this.loadFolder(content);
-    const filesToParse = this.itteratingfolder(loadedFolder);
-    const sectionArrays = await Promise.all(
-			filesToParse.map(async (file) => {
-				try {
-					const data = await file.async("string");
-					const parsed = JSON.parse(data);
-					return await this.parsingIntoSection(parsed);
-				} catch (err) {
-					throw new InsightError(`Failed to parse file ${file.name}: ${err}`);
-				}
-			})
-		);
-		this.sections = sectionArrays.flat();
-		this.insightDataset.numRows = this.sections.length;
-    }
-    catch (err:any) {
-      throw new InsightError(`Failed to load folder: ${err}`);
-    }
-	
-
-		
-
+		try {
+			const loadedFolder = await this.loadFolder(content);
+			const filesToParse = this.itteratingfolder(loadedFolder);
+			const sectionArrays = await Promise.all(
+				filesToParse.map(async (file) => {
+					try {
+						const data = await file.async("string");
+						const parsed = JSON.parse(data);
+						return await this.parsingIntoSection(parsed);
+					} catch (err) {
+						throw new InsightError(`Failed to parse file ${file.name}: ${err}`);
+					}
+				})
+			);
+			this.sections = sectionArrays.flat();
+			this.insightDataset.numRows = this.sections.length;
+		} catch (err: any) {
+			throw new InsightError(`Failed to load folder: ${err}`);
+		}
 	}
 
 	//require parsed data from file in course, check for valid section by checking all required keys are present

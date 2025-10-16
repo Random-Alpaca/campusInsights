@@ -1,100 +1,147 @@
 import { DataManager } from "./DataManager";
-import { IInsightFacade, InsightDataset, InsightDatasetKind, InsightError, InsightResult } from "./IInsightFacade";
+import {
+	IInsightFacade,
+	InsightDataset,
+	InsightDatasetKind,
+	InsightError,
+	InsightResult,
+	NotFoundError,
+} from "./IInsightFacade";
+import fs from "fs-extra";
 
-/**
- * This is the main programmatic entry point for the project.
- * Method documentation is in IInsightFacade
- *
- */
+const DATA_DIR = __dirname + "/../../data";
+
 export default class InsightFacade implements IInsightFacade {
-	//add the new dataset in the zip file in content to the memory then
-	//return a list of dataset name, call list data set and only get the id
+	// require id to be a non-empty string without underscores
+	//         content to be a non-empty string of base64 zip file
+	//         kind to be either InsightDatasetKind.Sections or InsightDatasetKind.Rooms
+	// return promise object that contains an array of ids of all currently added datasets
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
-		if (!this.IsIdValid(id)) {
-			throw new Error(`InsightFacadeImpl::addDataSet() is unimplemented! - id=${id};`);
+		await fs.ensureDir(DATA_DIR);
+		if (!this.isIdValid(id)) {
+			throw new InsightError(`Invalid dataset id: ${id}`);
 		}
-		if (this.IsContentValid(content) !== false) {
-			throw new Error(`InsightFacadeImpl::addDataset() is unimplemented! - id=${id};`);
+		if (!this.isContentValid(content)) {
+			throw new InsightError(`Invalid dataset content`);
+		}
+		if (await this.idExists(id)) {
+			throw new InsightError(`Dataset with id '${id}' already exists`);
 		}
 
 		try {
-			let Manager = new DataManager(id, kind, 0);
-			await Manager.readZip(content);
-			try {
-			return this.addingToMemory(Manager).then((value: string[]) => {
-				return value;
-			});
-		}
-		catch (err) {
-			throw new Error("failed to add dataset to memory");
-		}
-		} catch (err) {
-			throw new Error("failed to add dataset");
+			const manager = new DataManager(id, kind, 0);
+			await manager.readZip(content);
+			return await this.addToMemory(manager);
+		} catch (err: any) {
+			throw new InsightError(`Failed to add dataset: ${err.message || err}`);
 		}
 	}
 
+	// require id to be a non-empty string without underscores
+	// return promise object that contains the id of the removed dataset
+	// throw NotFoundError when id doesn't exist
+	// throw InsightError when id is invalid or cannot be removed for any reason
 	public async removeDataset(id: string): Promise<string> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::removeDataset() is unimplemented! - id=${id};`);
-	}
+		if (!this.isIdValid(id)) {
+			throw new InsightError(`Invalid dataset id: ${id}`);
+		}
 
-	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		// TODO: Remove this once you implement the methods!
-		throw new Error(`InsightFacadeImpl::performQuery() is unimplemented! - query=${query};`);
-	}
+		await fs.ensureDir(DATA_DIR);
+		const path = `${DATA_DIR}/${id}.json`;
 
-	// access the persisitent address to go through all the files, get their data to constructs InsightDataSet
-	public async listDatasets(): Promise<InsightDataset[]> {
-		// TODO: Remove this once you implement the methods!
-		return new Promise<InsightDataset[]>((resolve, reject) => {
-			resolve([]);
-			if (false) {
-				reject(new Error("no dataset found"));
-			}
-		});
-		//throw new Error("InsightFacadeImpl::listDatasets() is unimplemented!");
-	}
+		if (!(await this.idExists(id))) {
+			throw new NotFoundError(`Dataset with id '${id}' not found`);
+		}
 
-	private IsIdValid(id: string): boolean {
-		// if ((this.IdExisted(id) === true, id.includes("_") && id.includes(" "))) {
-		// 	return false;
-		// }
-		return false;
-	}
-	private IsContentValid(content: string): boolean {
-		// if (content.trim().length === 0) {
-		// 	return false;
-		// }
-		// if (content === null || content === undefined) {
-		// 	return false;
-		// }
-		// if (typeof content !== "string") {
-		// 	return false;
-		// }
-		return false;
-	}
-	private IdExisted(id: string): boolean {
-		//check the persistent address to see if there is a file with the same id
 		try {
-			this.listDatasets().then((value: InsightDataset[]) => {
-				for (let i = 0; i < value.length; i++) {
-					if (value[i].id === id) {
-						return true;
-					}
-				}
-			});
-			return false;
-		} catch (err) {
-			throw err;
+			await fs.remove(path);
+			return id;
+		} catch (err: any) {
+			throw new InsightError(`Failed to remove dataset: ${err.message || err}`);
 		}
 	}
 
-	//accessing the memory persistent address and parse the sections list with the insightDataSet into a json file
-	// call function called unparse in DataManager to return a string then write it to persistent addres
-	public addingToMemory(Manager: DataManager): Promise<string[]> {
-		throw new Error("Method not implemented.");
+	// require query
+	// return promise object that contains an array of query results
+	// throw InsightError when query is invalid or when the result too large
+	public async performQuery(query: unknown): Promise<InsightResult[]> {
+		throw new InsightError(`performQuery() not implemented`);
 	}
 
-	//removing the file with same id from the memory persistent address
-	public removeFromMemory(Manager: DataManager) {}
+	// return promise object that contains an array of InsightDataset
+	public async listDatasets(): Promise<InsightDataset[]> {
+		try {
+			await fs.ensureDir(DATA_DIR);
+			const files = await fs.readdir(DATA_DIR);
+
+			// Create array of promises for file reading and parsing
+			const datasetPromises = files.map(async (file) => {
+				const data = await fs.readFile(`${DATA_DIR}/${file}`, "utf-8");
+				const parsed = JSON.parse(data);
+
+				if (!parsed.InsightDataset) {
+					return null;
+				}
+
+				const info = parsed.InsightDataset;
+				return {
+					id: info.id,
+					kind: InsightDatasetKind.Sections,
+					numRows: info.numRow,
+				};
+			});
+
+			// Wait for all promises to resolve
+			const results = await Promise.all(datasetPromises);
+
+			// Filter out null values from invalid datasets
+			return results.filter((dataset): dataset is InsightDataset => dataset !== null);
+		} catch (err: any) {
+			throw new InsightError(`Failed to list datasets: ${err.message || err}`);
+		}
+	}
+
+	// ---------- Helpers ----------
+	// require id to be a non-empty string without underscores
+	// return true if id is valid
+	// return false if id is invalid
+	private isIdValid(id: string): boolean {
+		return !!id && !id.includes("_") && id.trim().length > 0;
+	}
+
+	//require id to be a string
+	//return true if id exists in DATA_DIR
+	//return false if id doesn't exist in DATA_DIR
+	private async idExists(id: string): Promise<boolean> {
+		return fs.pathExists(`${DATA_DIR}/${id}.json`);
+	}
+
+	//require content to be a non-empty string
+	//return true if content is valid
+	//return false if content is invalid
+	private isContentValid(content: string): boolean {
+		return typeof content === "string" && content.length > 0;
+	}
+
+	//add the dataset to memory and write to disk at DATA_DIR
+	//require a DataManager that has already processed the dataset
+	//return promise object that contains an array of ids of all currently added datasets
+	//throw InsightError when cannot write to disk for any reason
+	private async addToMemory(manager: DataManager): Promise<string[]> {
+		try {
+			await fs.ensureDir(DATA_DIR);
+
+			const dataString = await manager.unparsingFromSection();
+			await fs.writeFile(`${DATA_DIR}/${manager.insightDataset.id}.json`, dataString);
+			return await this.getallIds();
+		} catch (err: any) {
+			throw new InsightError(`Failed to write dataset: ${err.message || err}`);
+		}
+	}
+
+	//return an array of ids of all currently added datasets in the disk at DATA_DIR
+	private async getallIds(): Promise<string[]> {
+		const datasets = await this.listDatasets();
+		return datasets.map((d) => d.id);
+	}
 }

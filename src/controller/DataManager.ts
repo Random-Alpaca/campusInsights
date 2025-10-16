@@ -1,9 +1,9 @@
 import { InsightDataset, InsightDatasetKind, InsightError } from "./IInsightFacade";
-import { section } from "./section";
-import JSZip from "jszip"; 
+import { Section } from "./section";
+import JSZip from "jszip";
 export class DataManager {
 	public insightDataset: InsightDataset;
-	public sections: section[];
+	public sections: Section[];
 
 	constructor(id: string, kind: InsightDatasetKind, numRow: number) {
 		this.insightDataset = {
@@ -14,126 +14,119 @@ export class DataManager {
 		this.sections = [];
 	}
 
+	// require content as a base64 string of the zip file
+	// return promise object that contains the folder named courses
+	// throw InsightError when no courses folder found
+	public async loadFolder(data: string): Promise<JSZip> {
+  
+		const zip = new JSZip();
+		const loadedZip = await zip.loadAsync(data, { base64: true });
+
+		const coursesFolder = loadedZip.folder("courses");
+		if (!coursesFolder) {
+			throw new InsightError("No courses folder found in zip");
+		}
+		return coursesFolder;
+	}
+
+	//require a folder from loadFolder function
+	//return an array of files in the folder
+	public itteratingfolder(folder: JSZip): JSZip.JSZipObject[] {
+		const files: JSZip.JSZipObject[] = [];
+		folder.forEach((relativePath, file) => {
+			if (!file.dir) {
+				files.push(file);
+			}
+		});
+		if (files.length === 0) {
+			throw new InsightError("Empty courses folder");
+		}
+		return files;
+	}
+
 	//require content as a base64 string of the zip file
 	//zip file when decompress need to have a courses folder with all the section ex: cpsc310, math100,etc
 	//return promise object that doesn't need to return as the sections will hold everything
-  public async readZip(content: string): Promise<void> {
+	public async readZip(content: string): Promise<void> {
     try {
-        const zip = new JSZip();
-        const loadedZip = await zip.loadAsync(content, {base64: true});
-        
-        // Check if courses folder exists
-        if (!loadedZip.folder("courses")) {
-            throw new InsightError("No courses folder found in zip");
-        }
-
-        // Get all files in courses folder
-        const coursesFolder = loadedZip.folder("courses");
-        if (!coursesFolder) {
-            throw new InsightError("No courses folder found in zip");
-        }
-        const courseFiles = coursesFolder.files;
-        const sectionPromises: Promise<section[]>[] = [];
-
-        // Iterate through files in courses folder
-        for (const filename in courseFiles) {
-            const file = loadedZip.file(filename);
-            if (!file) {
-                throw new InsightError(`Failed to read file: ${filename}`);
-            }
-            try {
-                const fileContent = await file.async("string");
-                const parsedContent = JSON.parse(fileContent);
-                sectionPromises.push(this.parsingIntoSection(parsedContent));
-            } catch (err) {
-                throw new InsightError(`Failed to parse file ${filename}: ${err}`);
-            }
-        }
-
-        // Wait for all parsing to complete
-        const sectionArrays = await Promise.all(sectionPromises);
-        
-        // Flatten arrays and add to sections
-        this.sections = sectionArrays.flat();
-        this.insightDataset.numRows = this.sections.length;
-
-        if (this.sections.length === 0) {
-            throw new InsightError("No valid sections found in dataset");
-        }
-    } catch (error) {
-        if (error instanceof InsightError) {
-            throw error;
-        }
-        throw new InsightError("Failed to process zip file");
+		const loadedFolder = await this.loadFolder(content);
+    const filesToParse = this.itteratingfolder(loadedFolder);
+    const sectionArrays = await Promise.all(
+			filesToParse.map(async (file) => {
+				try {
+					const data = await file.async("string");
+					const parsed = JSON.parse(data);
+					return await this.parsingIntoSection(parsed);
+				} catch (err) {
+					throw new InsightError(`Failed to parse file ${file.name}: ${err}`);
+				}
+			})
+		);
+		this.sections = sectionArrays.flat();
+		this.insightDataset.numRows = this.sections.length;
     }
-}
-
-	//require parsed data from file in course, parse the data into a section and push it to list
-  private isValidSection(entry: any): boolean {
-    // Check if required fields exist and have correct types
-    if (typeof entry.Avg !== "number" ||
-        typeof entry.Pass !== "number" ||
-        typeof entry.Fail !== "number" ||
-        typeof entry.Audit !== "number" ||
-        typeof entry.Year !== "string" ||  // Note: Year comes as string
-        typeof entry.Subject !== "string" ||
-        typeof entry.Course !== "string" ||
-        typeof entry.Professor !== "string" ||
-        typeof entry.Title !== "string" ||
-        typeof entry.id !== "number"      // Note: id is numeric in the input
-    ) {
-        return false;
+    catch (err:any) {
+      throw new InsightError(`Failed to load folder: ${err}`);
     }
-    return true;
-}
+	
 
-public parsingIntoSection(parsed: any): Promise<section[]> {
-  return new Promise<section[]>((resolve, reject) => {
-      if (!parsed || !parsed.result || !Array.isArray(parsed.result)) {
-          return reject(new InsightError("Invalid JSON structure"));
-      }
+		
 
-      const sections: section[] = [];
-      for (const entry of parsed.result) {
-          if (this.isValidSection(entry)) {
-              const newSection = new section();
-              
-              // Handle year parsing - allow empty but fail on invalid format
-              if (entry.Year) {
-                  const year = parseInt(entry.Year, 10);
-                  if (isNaN(year)) {
-                      return reject(new InsightError(`Invalid year format: ${entry.Year}`));
-                  }
-                  newSection.year = year;
-              } else {
-                  newSection.year = 1900; // Default value for empty year
-              }
+	}
 
-              // Set numeric fields
-              newSection.avg = entry.Avg;
-              newSection.pass = entry.Pass;
-              newSection.fail = entry.Fail;
-              newSection.audit = entry.Audit;
-              
-              // Set string fields
-              newSection.dept = entry.Subject.toString();
-              newSection.id = entry.Course.toString();
-              newSection.instructor = entry.Professor;
-              newSection.title = entry.Title;
-              newSection.uuid = entry.id.toString();
+	//require parsed data from file in course, check for valid section by checking all required keys are present
+	//return promise object that contains an array of sections
+	private isValidSection(entry: any): boolean {
+		const requiredKeys = ["Subject", "id", "Year", "Audit", "Pass", "Fail", "Avg", "Course", "Title", "Professor"];
+		const hasAllKeys = requiredKeys.every((key) => key in entry);
+		return hasAllKeys;
+	}
 
-              sections.push(newSection);
-          }
-      }
+	//require parsed data from file in course
+	//return promise object that contains an array of sections
+	public async parsingIntoSection(parsed: any): Promise<Section[]> {
+		return new Promise<Section[]>((resolve, reject) => {
+			if (parsed.result.length === 0) {
+				return resolve([]);
+			}
+			if (!Array.isArray(parsed.result)) {
+				return reject(new InsightError("Invalid JSON structure"));
+			}
 
-      if (sections.length === 0) {
-          return reject(new InsightError("No valid sections found in file"));
-      }
+			const sections: Section[] = [];
+			for (const entry of parsed.result) {
+				if (this.isValidSection(entry)) {
+					const newSection = {
+						dept: entry.Subject,
+						id: entry.Course,
+						avg: entry.Avg,
+						instructor: entry.Professor,
+						title: entry.Title,
+						pass: entry.Pass,
+						fail: entry.Fail,
+						audit: entry.Audit,
+						uuid: entry.id.toString(),
+						year: parseInt(entry.Year, 10),
+					};
+					sections.push(newSection);
+				}
+			}
 
-      resolve(sections);
-  });
-}
-	public unparsingFromSection(): Promise<string[]> {
-		throw new Error("Method not implemented.");
+			resolve(sections);
+		});
+	}
+
+	//return a stringified object that contains InsightDataset and the sections
+	public async unparsingFromSection(): Promise<string> {
+		const result = {
+			InsightDataset: {
+				id: this.insightDataset.id,
+				kind: "sections",
+				numRow: this.insightDataset.numRows,
+			},
+			result: this.sections,
+		};
+
+		return JSON.stringify(result);
 	}
 }

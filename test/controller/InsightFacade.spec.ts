@@ -6,6 +6,7 @@ import {
 	NotFoundError,
 	ResultTooLargeError,
 } from "../../src/controller/IInsightFacade";
+import { DataManager } from "../../src/controller/DataManager";
 import InsightFacade from "../../src/controller/InsightFacade";
 import { clearDisk, getContentFromArchives, loadTestQuery } from "../TestUtil";
 
@@ -31,7 +32,8 @@ describe("InsightFacade", function () {
 	let notValidText: string;
 	let veryEmpty: string;
 	let noCourseFolder: string;
-	let typeMismatch: string;
+	let folderWithPDF: string;
+
 
 	before(async function () {
 		// This block runs once and loads the datasets.
@@ -41,15 +43,15 @@ describe("InsightFacade", function () {
 		notValidText = await getContentFromArchives("notValidText.zip");
 		veryEmpty = await getContentFromArchives("veryempty.zip");
 		noCourseFolder = await getContentFromArchives("noCourseFolder.zip");
-		typeMismatch = await getContentFromArchives("typeMismatch.zip");
+		folderWithPDF = await getContentFromArchives("pdfCourse.zip");
 
-		// Just in case there is anything hanging around from a previous run of the test suite
+		//Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
 	});
 
-	// beforeEach(async function () {
-	// 	facade = new InsightFacade();
-	// });
+	beforeEach(async function () {
+		facade = new InsightFacade();
+	});
 
 	describe("AddDataset", function () {
 		beforeEach(async function () {
@@ -59,9 +61,8 @@ describe("InsightFacade", function () {
 
 		it("should reject with an empty dataset id", async function () {
 			try {
-				const result = await facade.addDataset("", sections, InsightDatasetKind.Sections);
+				await facade.addDataset("", sections, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 			}
@@ -69,69 +70,53 @@ describe("InsightFacade", function () {
 
 		it("should reject with an underscore only dataset id", async function () {
 			try {
-				const result = await facade.addDataset("_", sections, InsightDatasetKind.Sections);
+				await facade.addDataset("_", sections, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
 		it("should reject with an underscore dataset id", async function () {
 			try {
-				const result = await facade.addDataset("CPSC_110", sections, InsightDatasetKind.Sections);
+				await facade.addDataset("CPSC_110", sections, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
 		it("should reject with a whitespace dataset id", async function () {
 			try {
-				const result = await facade.addDataset(" ", sections, InsightDatasetKind.Sections);
+				await facade.addDataset(" ", sections, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
 		it("should successfully add a valid dataset", async function () {
-			try {
-				const result = await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
-				expect(result).to.have.members(["course125"]);
-				console.log(result);
-			} catch (err) {
-				expect.fail("should not have thrown!");
-				console.log(err);
-			}
+			const result = await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
+			expect(result).to.have.members(["course125"]);
 		});
 		it("should reject adding the same dataset twice", async function () {
 			try {
 				const result = await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
 				const result2 = await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
-				expect.fail("should have thrown!");
 				console.log(result);
 				console.log(result2);
+				expect.fail("should have thrown!");
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
-				console.log(err);
 			}
 		});
 		it("should succesfully add two different datasets", async function () {
-			try {
-				await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
-				const result = await facade.addDataset("classes", sections, InsightDatasetKind.Sections);
-				expect(result).to.have.members(["course125", "classes"]);
-			} catch (err) {
-				expect.fail("should not have thrown!");
-				console.log(err);
-			}
+			await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
+			const result = await facade.addDataset("classes", sections, InsightDatasetKind.Sections);
+			expect(result).to.have.members(["course125", "classes"]);
 		});
 
 		it("should reject adding to an invalid dataset", async function () {
 			try {
-				const result = await facade.addDataset("course125", notValidText, InsightDatasetKind.Sections);
+				await facade.addDataset("course125", notValidText, InsightDatasetKind.Sections);
 				expect.fail("should have thrown!");
-				console.log(result);
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);
 				console.log(err);
@@ -210,6 +195,32 @@ describe("InsightFacade", function () {
 				expect.fail();
 				console.log(err);
 			}
+		});
+		it ("DataManager should reject if file contain result invalid structure(not an array)", async function () {
+			try {
+				const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
+				await newManager.parsingIntoSection({result: {}});
+				expect.fail("should have thrown!");
+			}
+			catch (err) {
+				expect(err).to.be.instanceof(InsightError);
+			}
+		});
+		it ("DataManager should reject if course folder doesn't exist)", async function () {
+			try {
+				const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
+				await newManager.loadFolder(veryEmpty);
+				expect.fail("should have thrown!");
+			}
+			catch (err) {
+				expect(err);
+			}
+		});
+		it ("DataManager should pass if course folder does exist)", async function () {
+				const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
+				const result = await newManager.loadFolder(oneValid);
+				expect(typeof result === "object");
+
 		});
 	});
 

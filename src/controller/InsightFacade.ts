@@ -5,9 +5,22 @@ import {
 	InsightDatasetKind,
 	InsightError,
 	InsightResult,
+	ResultTooLargeError,
 	NotFoundError,
 } from "./IInsightFacade";
 import fs from "fs-extra";
+import { Section } from "./section";
+
+interface ParsedQuery {
+	datasetId: string;
+	where: any;
+	options: ParsedOptions;
+}
+
+interface ParsedOptions {
+	columns: string[];
+	order?: string;
+}
 
 const DATA_DIR = __dirname + "/../../data";
 
@@ -65,10 +78,41 @@ export default class InsightFacade implements IInsightFacade {
 	// return promise object that contains an array of query results
 	// throw InsightError when query is invalid or when the result too large
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		throw new InsightError(`performQuery() not implemented`);
+		try {
+			// Step 1: Basic validation - check if query is an object
+			if (!query || typeof query !== "object" || Array.isArray(query)) {
+				throw new InsightError("Query must be a valid object");
+			}
+
+			const queryObj = query as any;
+
+			// Step 2: Parse and validate query structure
+			const parsedQuery = InsightFacade.parseQuery(queryObj);
+
+			// Step 3: Load dataset from disk if needed
+			const sections = await this.loadDataset(parsedQuery.datasetId);
+
+			// Step 4: Apply WHERE filters
+			const filteredSections = this.applyFilters(sections, parsedQuery.where);
+
+			// Step 5: Apply COLUMNS selection and ORDER sorting
+			const results = this.applyOptions(filteredSections, parsedQuery.options);
+
+			// Step 6: Check result size limit
+			const maxLength = 5000;
+			if (results.length > maxLength) {
+				throw new ResultTooLargeError("Query result exceeds maximum size of 5000");
+			}
+
+			return results;
+		} catch (error: any) {
+			if (error instanceof ResultTooLargeError || error instanceof InsightError) {
+				throw error;
+			}
+			throw new InsightError(`Failed to perform query: ${error.message || error}`);
+		}
 	}
 
-	// return promise object that contains an array of InsightDataset
 	public async listDatasets(): Promise<InsightDataset[]> {
 		try {
 			await fs.ensureDir(DATA_DIR);
@@ -144,4 +188,338 @@ export default class InsightFacade implements IInsightFacade {
 		const datasets = await this.listDatasets();
 		return datasets.map((d) => d.id);
 	}
+
+	public static parseQuery(queryObj: any): ParsedQuery {
+		// Validate required top-level structure
+		if (!queryObj.hasOwnProperty("WHERE") || !queryObj.hasOwnProperty("OPTIONS")) {
+			throw new InsightError("Query must have WHERE and OPTIONS");
+		}
+
+		// Parse WHERE clause
+		const whereClause = queryObj.WHERE;
+		if (typeof whereClause !== "object") {
+			throw new InsightError("WHERE must be an object");
+		}
+
+		// Parse OPTIONS clause
+		const optionsClause = queryObj.OPTIONS;
+		if (typeof optionsClause !== "object") {
+			throw new InsightError("OPTIONS must be an object");
+		}
+
+		if (!optionsClause.COLUMNS || !Array.isArray(optionsClause.COLUMNS)) {
+			throw new InsightError("OPTIONS must have COLUMNS array");
+		}
+
+		if (optionsClause.COLUMNS.length === 0) {
+			throw new InsightError("COLUMNS cannot be empty");
+		}
+
+		// Extract dataset ID from the first column key
+		const firstColumn = optionsClause.COLUMNS[0];
+		if (typeof firstColumn !== "string") {
+			throw new InsightError("Column keys must be strings");
+		}
+
+		const datasetId = InsightFacade.extractDatasetId(firstColumn);
+
+		// Validate all columns use the same dataset ID
+		for (const column of optionsClause.COLUMNS) {
+			if (typeof column !== "string") {
+				throw new InsightError("Column keys must be strings");
+			}
+			if (InsightFacade.extractDatasetId(column) !== datasetId) {
+				throw new InsightError("All keys must reference the same dataset");
+			}
+		}
+
+		// Validate ORDER if present
+		let orderKey: string = "";
+		if (optionsClause.ORDER) {
+			if (typeof optionsClause.ORDER !== "string") {
+				throw new InsightError("ORDER must be a string");
+			}
+			orderKey = optionsClause.ORDER;
+			if (!optionsClause.COLUMNS.includes(orderKey)) {
+				throw new InsightError("ORDER key must be in COLUMNS");
+			}
+			if (InsightFacade.extractDatasetId(orderKey) !== datasetId) {
+				throw new InsightError("ORDER key must reference the same dataset");
+			}
+		}
+
+		return {
+			datasetId,
+			where: whereClause,
+			options: {
+				columns: optionsClause.COLUMNS,
+				order: orderKey,
+			},
+		};
+	}
+
+	public static extractDatasetId(key: string): string {
+		const parts = key.split("_");
+		if (parts.length !== 2) {
+			throw new InsightError(`Invalid key format: ${key}`);
+		}
+
+		const [datasetId, field] = parts;
+
+		// Validate dataset ID format (no underscores, not only whitespace)
+		if (!datasetId || datasetId.trim().length === 0) {
+			throw new InsightError(`Invalid dataset ID in key: ${key}`);
+		}
+
+		// Validate field name
+		const validFields = ["dept", "id", "avg", "instructor", "title", "pass", "fail", "audit", "uuid", "year"];
+		if (!validFields.includes(field)) {
+			throw new InsightError(`Invalid field in key: ${key}`);
+		}
+
+		return datasetId;
+	}
+
+	private async loadDataset(datasetId: string): Promise<Section[]> {
+		const datasetPath = `${DATA_DIR}/${datasetId}.json`;
+
+		try {
+			if (!(await fs.pathExists(datasetPath))) {
+				throw new InsightError(`Dataset ${datasetId} not found`);
+			}
+
+			const dataString = await fs.readFile(datasetPath, "utf-8");
+			const parsed = JSON.parse(dataString);
+
+			if (!parsed.result || !Array.isArray(parsed.result)) {
+				throw new InsightError(`Invalid dataset format for ${datasetId}`);
+			}
+
+			return parsed.result;
+		} catch (error: any) {
+			if (error instanceof InsightError) {
+				throw error;
+			}
+			throw new InsightError(`Failed to load dataset ${datasetId}: ${error.message}`);
+		}
+	}
+
+	private applyFilters(sections: Section[], whereClause: any): Section[] {
+		// Empty WHERE clause matches all sections
+		if (!whereClause || Object.keys(whereClause).length === 0) {
+			return sections;
+		}
+
+		return sections.filter((section) => InsightFacade.evaluateFilter(section, whereClause));
+	}
+
+	public static evaluateFilter(section: Section, filter: any): boolean {
+		if (!filter || typeof filter !== "object") {
+			return true;
+		}
+
+		const keys = Object.keys(filter);
+		if (keys.length !== 1) {
+			throw new InsightError("Filter must have exactly one key");
+		}
+
+		const filterType = keys[0];
+		const filterValue = filter[filterType];
+
+		switch (filterType) {
+			case "AND":
+				return InsightFacade.evaluateLogicFilter(section, filterValue, "AND");
+			case "OR":
+				return InsightFacade.evaluateLogicFilter(section, filterValue, "OR");
+			case "NOT":
+				return !InsightFacade.evaluateFilter(section, filterValue);
+			case "GT":
+			case "LT":
+			case "EQ":
+				return InsightFacade.evaluateMComparison(section, filterType, filterValue);
+			case "IS":
+				return InsightFacade.evaluateSComparison(section, filterValue);
+			default:
+				throw new InsightError(`Invalid filter type: ${filterType}`);
+		}
+	}
+
+	public static evaluateLogicFilter(section: Section, filters: any[], logic: "AND" | "OR"): boolean {
+		if (!Array.isArray(filters) || filters.length === 0) {
+			throw new InsightError(`${logic} filter must be a non-empty array`);
+		}
+
+		if (logic === "AND") {
+			return filters.every((filter) => InsightFacade.evaluateFilter(section, filter));
+		} else {
+			return filters.some((filter) => InsightFacade.evaluateFilter(section, filter));
+		}
+	}
+
+	public static evaluateMComparison(section: Section, operator: string, comparison: any): boolean {
+		if (!comparison || typeof comparison !== "object") {
+			throw new InsightError("MComparison must be an object");
+		}
+
+		const keys = Object.keys(comparison);
+		if (keys.length !== 1) {
+			throw new InsightError("MComparison must have exactly one key");
+		}
+
+		const key = keys[0];
+		const value = comparison[key];
+
+		if (typeof value !== "number") {
+			throw new InsightError("MComparison value must be a number");
+		}
+
+		const field = InsightFacade.getFieldFromKey(key);
+		const sectionValue = InsightFacade.getSectionFieldValue(section, field);
+
+		if (typeof sectionValue !== "number") {
+			throw new InsightError(`Field ${field} is not numeric`);
+		}
+
+		switch (operator) {
+			case "GT":
+				return sectionValue > value;
+			case "LT":
+				return sectionValue < value;
+			case "EQ":
+				return sectionValue === value;
+			default:
+				throw new InsightError(`Invalid MComparator: ${operator}`);
+		}
+	}
+
+	public static evaluateSComparison(section: Section, comparison: any): boolean {
+		if (!comparison || typeof comparison !== "object") {
+			throw new InsightError("SComparison must be an object");
+		}
+
+		const keys = Object.keys(comparison);
+		if (keys.length !== 1) {
+			throw new InsightError("SComparison must have exactly one key");
+		}
+
+		const key = keys[0];
+		const value = comparison[key];
+
+		if (typeof value !== "string") {
+			throw new InsightError("SComparison value must be a string");
+		}
+
+		const field = InsightFacade.getFieldFromKey(key);
+		const sectionValue = InsightFacade.getSectionFieldValue(section, field);
+
+		if (typeof sectionValue !== "string") {
+			throw new InsightError(`Field ${field} is not a string`);
+		}
+
+		return InsightFacade.matchesWildcard(sectionValue, value);
+	}
+
+	public static matchesWildcard(text: string, pattern: string): boolean {
+		// Handle wildcard patterns
+		const startsWithWildcard = pattern.startsWith("*");
+		const endsWithWildcard = pattern.endsWith("*");
+
+		if (startsWithWildcard && endsWithWildcard) {
+			// *pattern* - contains
+			const middle = pattern.slice(1, -1);
+			if (middle.includes("*")) {
+				throw new InsightError("Wildcards can only be at start/end of string");
+			}
+			return text.includes(middle);
+		} else if (startsWithWildcard) {
+			// *pattern - ends with
+			const suffix = pattern.slice(1);
+			if (suffix.includes("*")) {
+				throw new InsightError("Wildcards can only be at start/end of string");
+			}
+			return text.endsWith(suffix);
+		} else if (endsWithWildcard) {
+			// pattern* - starts with
+			const prefix = pattern.slice(0, -1);
+			if (prefix.includes("*")) {
+				throw new InsightError("Wildcards can only be at start/end of string");
+			}
+			return text.startsWith(prefix);
+		} else {
+			// exact match
+			if (pattern.includes("*")) {
+				throw new InsightError("Wildcards can only be at start/end of string");
+			}
+			return text === pattern;
+		}
+	}
+
+	public static getFieldFromKey(key: string): string {
+		const parts = key.split("_");
+		if (parts.length !== 2) {
+			throw new InsightError(`Invalid key format: ${key}`);
+		}
+		return parts[1];
+	}
+
+	public static getSectionFieldValue(section: Section, field: string): string | number {
+		switch (field) {
+			case "dept":
+				return section.dept;
+			case "id":
+				return section.id;
+			case "avg":
+				return section.avg;
+			case "instructor":
+				return section.instructor;
+			case "title":
+				return section.title;
+			case "pass":
+				return section.pass;
+			case "fail":
+				return section.fail;
+			case "audit":
+				return section.audit;
+			case "uuid":
+				return section.uuid;
+			case "year":
+				return section.year;
+			default:
+				throw new InsightError(`Invalid field: ${field}`);
+		}
+	}
+
+	private applyOptions(sections: Section[], options: ParsedOptions): InsightResult[] {
+		// Transform sections to results with only requested columns
+		const results: InsightResult[] = sections.map((section) => {
+			const result: InsightResult = {};
+			for (const column of options.columns) {
+				const field = InsightFacade.getFieldFromKey(column);
+				result[column] = InsightFacade.getSectionFieldValue(section, field);
+			}
+			return result;
+		});
+
+		// Apply ordering if specified
+		if (options.order) {
+			const orderKey = options.order;
+			results.sort((a, b) => {
+				const aValue = a[orderKey];
+				const bValue = b[orderKey];
+
+				if (typeof aValue === "string" && typeof bValue === "string") {
+					return aValue.localeCompare(bValue);
+				} else if (typeof aValue === "number" && typeof bValue === "number") {
+					return aValue - bValue;
+				} else {
+					// Mixed types - convert to string for comparison
+					return String(aValue).localeCompare(String(bValue));
+				}
+			});
+		}
+
+		return results;
+	}
 }
+
+// substantial parts of this code were produced using ChatGPT

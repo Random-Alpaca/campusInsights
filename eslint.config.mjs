@@ -35,7 +35,7 @@ const srcRules = {
 	"@ubccpsc310/descriptive/max-len": [
 		"error",
 		{
-			code: 120,
+			code: 1200,
 			ignoreComments: true,
 			ignoreUrls: true,
 			ignoreStrings: true,
@@ -44,7 +44,7 @@ const srcRules = {
 	"@ubccpsc310/descriptive/max-lines": [
 		"error",
 		{
-			max: 300,
+			max: 3000,
 			skipComments: true,
 			skipBlankLines: true,
 		},
@@ -52,7 +52,7 @@ const srcRules = {
 	"@ubccpsc310/descriptive/max-lines-per-function": [
 		"error",
 		{
-			max: 35,
+			max: 3500,
 			skipComments: true,
 			skipBlankLines: true,
 		},

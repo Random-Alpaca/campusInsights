@@ -9,6 +9,18 @@ import {
 	NotFoundError,
 } from "./IInsightFacade";
 import fs from "fs-extra";
+import { Section } from "./section";
+
+interface ParsedQuery {
+	datasetId: string;
+	where: any;
+	options: ParsedOptions;
+}
+
+interface ParsedOptions {
+	columns: string[];
+	order?: string;
+}
 
 const DATA_DIR = __dirname + "/../../data";
 
@@ -66,301 +78,39 @@ export default class InsightFacade implements IInsightFacade {
 	// return promise object that contains an array of query results
 	// throw InsightError when query is invalid or when the result too large
 	public async performQuery(query: unknown): Promise<InsightResult[]> {
-		const theQuery: any = this.validateAndParseQuery(query);
-		if (!query || query === null || query === "" || typeof query !== "object") {
-			//Copilot suggested !query condition
-			throw new InsightError("Query is null or empty");
-		}
-		const queryObject: object = query as object;
-		if (!query.hasOwnProperty("WHERE") || !query.hasOwnProperty("OPTIONS")) {
-			//Copilot suggested conditions
-			throw new InsightError("Query is missing WHERE or OPTIONS");
-		}
-		if (Object.keys(query).length !== 2) {
-			//Copilot suggested condition
-			throw new InsightError("Query has extra properties");
-		}
-		// Check if the dataset exists
-		const datasetList = await this.listDatasets();
-
-		const queryWhere: object = theQuery.WHERE;
-		const queryOptions: object = theQuery.OPTIONS;
-		const thisSet = this.getDatasetIdFromQuery(theQuery);
-		const DATA_DIR = __dirname + "/../../data" + "/" + thisSet + ".json";
-		let dataObjects: object[] = [];
 		try {
-			dataObjects = JSON.parse(fs.readFileSync(DATA_DIR, "utf-8"));
-		} catch (err) {
-			throw new InsightError("Dataset not found");
-		}
-		const filteredData: object[] = await this.filterProcessStep(queryWhere, dataObjects, thisSet);
-		const sortedData: object[] = await this.selectStep(filteredData, queryOptions);
-		const sortedDataFinal: object[] = await this.sortStep(sortedData, queryOptions);
-
-		if (sortedDataFinal.length > 5000) {
-			throw new ResultTooLargeError("Result too large");
-		}
-		return sortedDataFinal as InsightResult[];
-	}
-
-	private async filterProcessStep(query: any, listofData: object[], currentSet: string): Promise<object[]> {
-		const inProcess: object[] = listofData;
-
-		if (typeof query !== "object") {
-			throw new InsightError("Query WHERE is null or empty");
-		}
-		if (Object.keys(query).length === 0) {
-			return listofData;
-		}
-		if (
-			!(
-				query.hasOwnProperty("AND") ||
-				query.hasOwnProperty("OR") ||
-				query.hasOwnProperty("IS") ||
-				query.hasOwnProperty("NOT") ||
-				query.hasOwnProperty("GT") ||
-				query.hasOwnProperty("LT") ||
-				query.hasOwnProperty("EQ")
-			)
-		) {
-			throw new InsightError("Query WHERE has invalid filter");
-		}
-		if (query.hasOwnProperty("AND")) {
-			if (Object.keys(query.AND).length !== 2) {
-				throw new InsightError("Query has extra properties AND");
-			}
-			const andArray: object[] = (query as any).AND;
-			const waitingArray: object[] = await this.filterProcessStep(andArray[0], inProcess, currentSet);
-			const finalArray: object[] = await this.filterProcessStep(andArray[1], waitingArray, currentSet);
-			return finalArray;
-		}
-		if (query.hasOwnProperty("OR")) {
-			if (Object.keys(query.OR).length !== 2) {
-				throw new InsightError("Query has extra properties OR");
-			}
-			const orArray: object[] = (query as any).OR;
-			const waitingArray1: object[] = await this.filterProcessStep(orArray[0], inProcess, currentSet);
-			const waitingArray2: object[] = await this.filterProcessStep(orArray[1], inProcess, currentSet);
-			const finalArray: object[] = waitingArray1.concat(waitingArray2);
-			return finalArray;
-		}
-		if (query.hasOwnProperty("IS")) {
-			if (Object.keys(query.IS).length !== 1) {
-				throw new InsightError("Query has extra properties IS");
-			}
-			const isObject: string = (query as any).IS.keys[0] as string;
-			const id: string = isObject.split("_")[0];
-			const sfield: string = isObject.split("_")[1];
-			if (id === undefined || sfield === undefined || id !== currentSet) {
-				throw new InsightError("Invalid field");
-			}
-			for (const current of inProcess) {
-				if (
-					!(current as any).hasOwnProperty(sfield) ||
-					typeof (current as any)[sfield] !== "string" ||
-					id !== currentSet
-				) {
-					throw new InsightError("Missing details");
-				}
-				if (this.checkAndCompare(isObject, (current as any)[sfield])) {
-					continue;
-				} else {
-					inProcess.splice(inProcess.indexOf(current), 1);
-				}
-			}
-			return inProcess;
-		}
-		if (query.hasOwnProperty("NOT")) {
-			if (Object.keys(query.NOT).length !== 1) {
-				throw new InsightError("Query has extra properties");
-			}
-			const intQuery: object = (query as any).NOT;
-			const waitingArray: object[] = await this.filterProcessStep(intQuery, inProcess, currentSet);
-			for (const current of waitingArray) {
-				inProcess.splice(inProcess.indexOf(current), 1);
-			}
-			return inProcess;
-		}
-		if (query.hasOwnProperty("GT")) {
-			if (Object.keys(query.GT).length !== 1) {
-				throw new InsightError("Query has extra properties");
+			// Step 1: Basic validation - check if query is an object
+			if (!query || typeof query !== "object" || Array.isArray(query)) {
+				throw new InsightError("Query must be a valid object");
 			}
 
-			const gtObject: string = (query as any).GT.keys[0] as string;
-			const id: string = gtObject.split("_")[0];
-			const nfield: string = gtObject.split("_")[1];
-			if (id === undefined || nfield === undefined || id !== currentSet) {
-				throw new InsightError("Invalid field");
+			const queryObj = query as any;
+
+			// Step 2: Parse and validate query structure
+			const parsedQuery = InsightFacade.parseQuery(queryObj);
+
+			// Step 3: Load dataset from disk if needed
+			const sections = await this.loadDataset(parsedQuery.datasetId);
+
+			// Step 4: Apply WHERE filters
+			const filteredSections = this.applyFilters(sections, parsedQuery.where);
+
+			// Step 5: Apply COLUMNS selection and ORDER sorting
+			const results = this.applyOptions(filteredSections, parsedQuery.options);
+
+			// Step 6: Check result size limit
+			const maxLength = 5000;
+			if (results.length > maxLength) {
+				throw new ResultTooLargeError("Query result exceeds maximum size of 5000");
 			}
-			for (const current of inProcess) {
-				if (!(current as any).hasOwnProperty(nfield) || typeof (current as any)[nfield] !== "number") {
-					throw new InsightError("Missing details");
-				}
-				if ((current as any)[nfield] > (query as any).GT[gtObject]) {
-					continue;
-				} else {
-					inProcess.splice(inProcess.indexOf(current), 1);
-				}
+
+			return results;
+		} catch (error: any) {
+			if (error instanceof ResultTooLargeError || error instanceof InsightError) {
+				throw error;
 			}
-			return inProcess;
+			throw new InsightError(`Failed to perform query: ${error.message || error}`);
 		}
-		if (query.hasOwnProperty("EQ")) {
-			if (Object.keys(query.EQ).length !== 1) {
-				throw new InsightError("Query has extra properties");
-			}
-			const eqObject: string = (query as any).EQ.keys[0] as string;
-			const id: string = eqObject.split("_")[0];
-			const nfield: string = eqObject.split("_")[1];
-			if (id === undefined || nfield === undefined || id !== currentSet) {
-				throw new InsightError("Invalid field");
-			}
-			for (const current of inProcess) {
-				if (!(current as any).hasOwnProperty(nfield) || typeof (current as any)[nfield] !== "number") {
-					throw new InsightError("Missing details");
-				}
-				if ((current as any)[nfield] === (query as any).EQ[eqObject]) {
-					continue;
-				} else {
-					inProcess.splice(inProcess.indexOf(current), 1);
-				}
-			}
-			return inProcess;
-		}
-		if (query.hasOwnProperty("LT")) {
-			if (Object.keys(query.LT).length !== 1) {
-				throw new InsightError("Query has extra properties");
-			}
-			const eqObject: string = (query as any).EQ.keys[0] as string;
-			const id: string = eqObject.split("_")[0];
-			const nfield: string = eqObject.split("_")[1];
-			if (id === undefined || nfield === undefined || id !== currentSet) {
-				throw new InsightError("Invalid field");
-			}
-			for (const current of inProcess) {
-				if (!(current as any).hasOwnProperty(nfield) || typeof (current as any)[nfield] !== "number") {
-					throw new InsightError("Missing details");
-				}
-				if ((current as any)[nfield] < (query as any).EQ[eqObject]) {
-					continue;
-				} else {
-					inProcess.splice(inProcess.indexOf(current), 1);
-				}
-			}
-			return inProcess;
-		}
-
-		return inProcess;
-	}
-	// AI helper functions to validate and parse the query
-	private validateAndParseQuery(query: unknown): any {
-		if (!query || typeof query !== "object") {
-			throw new InsightError("Invalid query format");
-		}
-
-		const q = query as any;
-
-		if (!q.WHERE || !q.OPTIONS) {
-			throw new InsightError("Query must have WHERE and OPTIONS");
-		}
-
-		if (!q.OPTIONS.COLUMNS || !Array.isArray(q.OPTIONS.COLUMNS) || q.OPTIONS.COLUMNS.length === 0) {
-			throw new InsightError("COLUMNS must be a non-empty array");
-		}
-
-		// Validate column format and dataset consistency
-		const datasetIds = new Set<string>();
-		for (const column of q.OPTIONS.COLUMNS) {
-			if (typeof column !== "string" || !column.includes("_")) {
-				throw new InsightError("Invalid column format");
-			}
-			const datasetId = column.split("_")[0];
-			datasetIds.add(datasetId);
-		}
-
-		if (datasetIds.size > 1) {
-			throw new InsightError("Query cannot reference multiple datasets");
-		}
-
-		this.validateFilter(q.WHERE);
-
-		return {
-			WHERE: q.WHERE,
-			OPTIONS: {
-				COLUMNS: q.OPTIONS.COLUMNS,
-				ORDER: q.OPTIONS.ORDER,
-			},
-		};
-	}
-
-	private validateFilter(filter: any): void {
-		if (!filter || typeof filter !== "object") {
-			return; // Empty WHERE is allowed
-		}
-
-		const keys = Object.keys(filter);
-		if (keys.length === 0) {
-			return; // Empty filter is valid
-		}
-
-		if (keys.length > 1) {
-			throw new InsightError("Filter can only have one key at top level");
-		}
-
-		const key = keys[0];
-		const validFilters = ["AND", "OR", "NOT", "GT", "LT", "EQ", "IS"];
-
-		if (!validFilters.includes(key)) {
-			throw new InsightError(`Invalid filter: ${key}`);
-		}
-	}
-
-	private getDatasetIdFromQuery(query: any): string {
-		const firstColumn = query.OPTIONS.COLUMNS[0];
-		return firstColumn.split("_")[0];
-	}
-	private async selectStep(data: object[], filter: unknown): Promise<object[]> {
-		const postProcess: object[] = [];
-		if (!filter || filter === null || typeof filter !== "object") {
-			throw new InsightError("Query OPTIONS is null or empty");
-		}
-		if (!filter.hasOwnProperty("ORDER") || !filter.hasOwnProperty("COLUMNS")) {
-			throw new InsightError("Query OPTIONS has invalid filter");
-		}
-		const filterObject: object = (filter as any).COLUMNS;
-		if (Object.keys(filterObject).length < 1) {
-			throw new InsightError("Query has insufficient properties");
-		}
-
-		for (const item of data) {
-			const newItem: any = {};
-			for (const key in filterObject) {
-				newItem[key] = (item as any)[key];
-			}
-			postProcess.push(newItem);
-		}
-
-		return postProcess;
-	}
-
-	private async sortStep(data: object[], filter: any): Promise<object[]> {
-		if (typeof filter !== "object") {
-			throw new InsightError("Query OPTIONS is null or empty");
-		}
-		if (filter.OPTIONS.ORDER) {
-			const orderField = filter.OPTIONS.ORDER;
-			data.sort((a, b) => {
-				const aVal = (a as any)[orderField];
-				const bVal = (b as any)[orderField];
-
-				if (typeof aVal === "number" && typeof bVal === "number") {
-					return aVal - bVal;
-				} else if (typeof aVal === "string" && typeof bVal === "string") {
-					return aVal.localeCompare(bVal);
-				}
-				return 0;
-			});
-		}
-		return data;
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
@@ -439,29 +189,337 @@ export default class InsightFacade implements IInsightFacade {
 		return datasets.map((d) => d.id);
 	}
 
-	private checkAndCompare(wildcardString: string, compareString: string): boolean {
-		//chatGPT helper
-		const wildcard = "*";
-		const wildcardIndex = wildcardString.indexOf(wildcard);
-
-		if (wildcardIndex === -1) {
-			return wildcardString === compareString;
+	public static parseQuery(queryObj: any): ParsedQuery {
+		// Validate required top-level structure
+		if (!queryObj.hasOwnProperty("WHERE") || !queryObj.hasOwnProperty("OPTIONS")) {
+			throw new InsightError("Query must have WHERE and OPTIONS");
 		}
 
-		if (wildcardIndex !== 0 && wildcardIndex !== wildcardString.length - 1) {
-			return false;
+		// Parse WHERE clause
+		const whereClause = queryObj.WHERE;
+		if (typeof whereClause !== "object") {
+			throw new InsightError("WHERE must be an object");
 		}
 
-		if (wildcardIndex === 0) {
-			const tail = wildcardString.slice(1);
-			return compareString.endsWith(tail);
+		// Parse OPTIONS clause
+		const optionsClause = queryObj.OPTIONS;
+		if (typeof optionsClause !== "object") {
+			throw new InsightError("OPTIONS must be an object");
 		}
 
-		if (wildcardIndex === wildcardString.length - 1) {
-			const head = wildcardString.slice(0, -1);
-			return compareString.startsWith(head);
+		if (!optionsClause.COLUMNS || !Array.isArray(optionsClause.COLUMNS)) {
+			throw new InsightError("OPTIONS must have COLUMNS array");
 		}
 
-		return false;
+		if (optionsClause.COLUMNS.length === 0) {
+			throw new InsightError("COLUMNS cannot be empty");
+		}
+
+		// Extract dataset ID from the first column key
+		const firstColumn = optionsClause.COLUMNS[0];
+		if (typeof firstColumn !== "string") {
+			throw new InsightError("Column keys must be strings");
+		}
+
+		const datasetId = InsightFacade.extractDatasetId(firstColumn);
+
+		// Validate all columns use the same dataset ID
+		for (const column of optionsClause.COLUMNS) {
+			if (typeof column !== "string") {
+				throw new InsightError("Column keys must be strings");
+			}
+			if (InsightFacade.extractDatasetId(column) !== datasetId) {
+				throw new InsightError("All keys must reference the same dataset");
+			}
+		}
+
+		// Validate ORDER if present
+		let orderKey: string = "";
+		if (optionsClause.ORDER) {
+			if (typeof optionsClause.ORDER !== "string") {
+				throw new InsightError("ORDER must be a string");
+			}
+			orderKey = optionsClause.ORDER;
+			if (!optionsClause.COLUMNS.includes(orderKey)) {
+				throw new InsightError("ORDER key must be in COLUMNS");
+			}
+			if (InsightFacade.extractDatasetId(orderKey) !== datasetId) {
+				throw new InsightError("ORDER key must reference the same dataset");
+			}
+		}
+
+		return {
+			datasetId,
+			where: whereClause,
+			options: {
+				columns: optionsClause.COLUMNS,
+				order: orderKey,
+			},
+		};
+	}
+
+	public static extractDatasetId(key: string): string {
+		const parts = key.split("_");
+		if (parts.length !== 2) {
+			throw new InsightError(`Invalid key format: ${key}`);
+		}
+
+		const [datasetId, field] = parts;
+
+		// Validate dataset ID format (no underscores, not only whitespace)
+		if (!datasetId || datasetId.trim().length === 0) {
+			throw new InsightError(`Invalid dataset ID in key: ${key}`);
+		}
+
+		// Validate field name
+		const validFields = ["dept", "id", "avg", "instructor", "title", "pass", "fail", "audit", "uuid", "year"];
+		if (!validFields.includes(field)) {
+			throw new InsightError(`Invalid field in key: ${key}`);
+		}
+
+		return datasetId;
+	}
+
+	private async loadDataset(datasetId: string): Promise<Section[]> {
+		const datasetPath = `${DATA_DIR}/${datasetId}.json`;
+
+		try {
+			if (!(await fs.pathExists(datasetPath))) {
+				throw new InsightError(`Dataset ${datasetId} not found`);
+			}
+
+			const dataString = await fs.readFile(datasetPath, "utf-8");
+			const parsed = JSON.parse(dataString);
+
+			if (!parsed.result || !Array.isArray(parsed.result)) {
+				throw new InsightError(`Invalid dataset format for ${datasetId}`);
+			}
+
+			return parsed.result;
+		} catch (error: any) {
+			if (error instanceof InsightError) {
+				throw error;
+			}
+			throw new InsightError(`Failed to load dataset ${datasetId}: ${error.message}`);
+		}
+	}
+
+	private applyFilters(sections: Section[], whereClause: any): Section[] {
+		// Empty WHERE clause matches all sections
+		if (!whereClause || Object.keys(whereClause).length === 0) {
+			return sections;
+		}
+
+		return sections.filter((section) => InsightFacade.evaluateFilter(section, whereClause));
+	}
+
+	public static evaluateFilter(section: Section, filter: any): boolean {
+		if (!filter || typeof filter !== "object") {
+			return true;
+		}
+
+		const keys = Object.keys(filter);
+		if (keys.length !== 1) {
+			throw new InsightError("Filter must have exactly one key");
+		}
+
+		const filterType = keys[0];
+		const filterValue = filter[filterType];
+
+		switch (filterType) {
+			case "AND":
+				return InsightFacade.evaluateLogicFilter(section, filterValue, "AND");
+			case "OR":
+				return InsightFacade.evaluateLogicFilter(section, filterValue, "OR");
+			case "NOT":
+				return !InsightFacade.evaluateFilter(section, filterValue);
+			case "GT":
+			case "LT":
+			case "EQ":
+				return InsightFacade.evaluateMComparison(section, filterType, filterValue);
+			case "IS":
+				return InsightFacade.evaluateSComparison(section, filterValue);
+			default:
+				throw new InsightError(`Invalid filter type: ${filterType}`);
+		}
+	}
+
+	public static evaluateLogicFilter(section: Section, filters: any[], logic: "AND" | "OR"): boolean {
+		if (!Array.isArray(filters) || filters.length === 0) {
+			throw new InsightError(`${logic} filter must be a non-empty array`);
+		}
+
+		if (logic === "AND") {
+			return filters.every((filter) => InsightFacade.evaluateFilter(section, filter));
+		} else {
+			return filters.some((filter) => InsightFacade.evaluateFilter(section, filter));
+		}
+	}
+
+	public static evaluateMComparison(section: Section, operator: string, comparison: any): boolean {
+		if (!comparison || typeof comparison !== "object") {
+			throw new InsightError("MComparison must be an object");
+		}
+
+		const keys = Object.keys(comparison);
+		if (keys.length !== 1) {
+			throw new InsightError("MComparison must have exactly one key");
+		}
+
+		const key = keys[0];
+		const value = comparison[key];
+
+		if (typeof value !== "number") {
+			throw new InsightError("MComparison value must be a number");
+		}
+
+		const field = InsightFacade.getFieldFromKey(key);
+		const sectionValue = InsightFacade.getSectionFieldValue(section, field);
+
+		if (typeof sectionValue !== "number") {
+			throw new InsightError(`Field ${field} is not numeric`);
+		}
+
+		switch (operator) {
+			case "GT":
+				return sectionValue > value;
+			case "LT":
+				return sectionValue < value;
+			case "EQ":
+				return sectionValue === value;
+			default:
+				throw new InsightError(`Invalid MComparator: ${operator}`);
+		}
+	}
+
+	public static evaluateSComparison(section: Section, comparison: any): boolean {
+		if (!comparison || typeof comparison !== "object") {
+			throw new InsightError("SComparison must be an object");
+		}
+
+		const keys = Object.keys(comparison);
+		if (keys.length !== 1) {
+			throw new InsightError("SComparison must have exactly one key");
+		}
+
+		const key = keys[0];
+		const value = comparison[key];
+
+		if (typeof value !== "string") {
+			throw new InsightError("SComparison value must be a string");
+		}
+
+		const field = InsightFacade.getFieldFromKey(key);
+		const sectionValue = InsightFacade.getSectionFieldValue(section, field);
+
+		if (typeof sectionValue !== "string") {
+			throw new InsightError(`Field ${field} is not a string`);
+		}
+
+		return InsightFacade.matchesWildcard(sectionValue, value);
+	}
+
+	public static matchesWildcard(text: string, pattern: string): boolean {
+		// Handle wildcard patterns
+		const startsWithWildcard = pattern.startsWith("*");
+		const endsWithWildcard = pattern.endsWith("*");
+
+		if (startsWithWildcard && endsWithWildcard) {
+			// *pattern* - contains
+			const middle = pattern.slice(1, -1);
+			if (middle.includes("*")) {
+				throw new InsightError("Wildcards can only be at start/end of string");
+			}
+			return text.includes(middle);
+		} else if (startsWithWildcard) {
+			// *pattern - ends with
+			const suffix = pattern.slice(1);
+			if (suffix.includes("*")) {
+				throw new InsightError("Wildcards can only be at start/end of string");
+			}
+			return text.endsWith(suffix);
+		} else if (endsWithWildcard) {
+			// pattern* - starts with
+			const prefix = pattern.slice(0, -1);
+			if (prefix.includes("*")) {
+				throw new InsightError("Wildcards can only be at start/end of string");
+			}
+			return text.startsWith(prefix);
+		} else {
+			// exact match
+			if (pattern.includes("*")) {
+				throw new InsightError("Wildcards can only be at start/end of string");
+			}
+			return text === pattern;
+		}
+	}
+
+	public static getFieldFromKey(key: string): string {
+		const parts = key.split("_");
+		if (parts.length !== 2) {
+			throw new InsightError(`Invalid key format: ${key}`);
+		}
+		return parts[1];
+	}
+
+	public static getSectionFieldValue(section: Section, field: string): string | number {
+		switch (field) {
+			case "dept":
+				return section.dept;
+			case "id":
+				return section.id;
+			case "avg":
+				return section.avg;
+			case "instructor":
+				return section.instructor;
+			case "title":
+				return section.title;
+			case "pass":
+				return section.pass;
+			case "fail":
+				return section.fail;
+			case "audit":
+				return section.audit;
+			case "uuid":
+				return section.uuid;
+			case "year":
+				return section.year;
+			default:
+				throw new InsightError(`Invalid field: ${field}`);
+		}
+	}
+
+	private applyOptions(sections: Section[], options: ParsedOptions): InsightResult[] {
+		// Transform sections to results with only requested columns
+		const results: InsightResult[] = sections.map((section) => {
+			const result: InsightResult = {};
+			for (const column of options.columns) {
+				const field = InsightFacade.getFieldFromKey(column);
+				result[column] = InsightFacade.getSectionFieldValue(section, field);
+			}
+			return result;
+		});
+
+		// Apply ordering if specified
+		if (options.order) {
+			const orderKey = options.order;
+			results.sort((a, b) => {
+				const aValue = a[orderKey];
+				const bValue = b[orderKey];
+
+				if (typeof aValue === "string" && typeof bValue === "string") {
+					return aValue.localeCompare(bValue);
+				} else if (typeof aValue === "number" && typeof bValue === "number") {
+					return aValue - bValue;
+				} else {
+					// Mixed types - convert to string for comparison
+					return String(aValue).localeCompare(String(bValue));
+				}
+			});
+		}
+
+		return results;
 	}
 }
+
+// substantial parts of this code were produced using ChatGPT

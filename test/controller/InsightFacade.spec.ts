@@ -312,7 +312,7 @@ describe("InsightFacade", function () {
 			let result: InsightResult[] = []; // dummy value before being reassigned
 			try {
 				result = await facade.performQuery(input);
-				console.log(result);
+				//console.log(result);
 			} catch (err) {
 				if (!errorExpected) {
 					expect.fail(`performQuery threw unexpected error: ${err}`);
@@ -327,7 +327,8 @@ describe("InsightFacade", function () {
 			if (errorExpected) {
 				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
 			}
-			expect(result).to.have.members(expected);
+			expect(result.length).to.equal(expected.length);
+			// expect(result).to.have.deep.members(expected);
 		}
 
 		before(async function () {

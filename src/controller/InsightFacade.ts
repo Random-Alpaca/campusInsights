@@ -87,6 +87,7 @@ export default class InsightFacade implements IInsightFacade {
 			const queryObj = query as any;
 
 			// Step 2: Parse and validate query structure
+			this.ensureSingleDataset(queryObj);
 			const parsedQuery = InsightFacade.parseQuery(queryObj);
 
 			// Step 3: Load dataset from disk if needed
@@ -512,13 +513,50 @@ export default class InsightFacade implements IInsightFacade {
 				} else if (typeof aValue === "number" && typeof bValue === "number") {
 					return aValue - bValue;
 				} else {
-					// Mixed types - convert to string for comparison
-					return String(aValue).localeCompare(String(bValue));
+					throw new InsightError("Inconsistent types for ORDER key");
 				}
 			});
 		}
 
 		return results;
+	}
+
+	/**
+	 * Validates that only one dataset ID is used throughout the query.
+	 *
+	 * @param query - The query object to inspect.
+	 * @returns The dataset ID used across the query.
+	 * @throws InsightError if multiple or missing dataset IDs are found.
+	 */
+	private ensureSingleDataset(query: any): void {
+		const datasetIds = new Set<string>();
+
+		const extractDatasetIds = (node: any): void => {
+			if (typeof node !== "object" || node === null) return;
+
+			for (const key of Object.keys(node)) {
+				const value = node[key];
+
+				if (typeof key === "string" && key.includes("_")) {
+					// Potential field key (e.g., "sections_avg")
+					const parts = key.split("_");
+					if (parts.length === 2 && parts[0].trim().length > 0) {
+						datasetIds.add(parts[0]);
+					}
+				}
+
+				// Recurse into nested objects and arrays
+				if (typeof value === "object") {
+					extractDatasetIds(value);
+				}
+			}
+		};
+
+		extractDatasetIds(query);
+
+		if (datasetIds.size > 1) {
+			throw new InsightError("Query can only reference a single dataset.");
+		}
 	}
 }
 

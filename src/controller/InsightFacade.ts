@@ -273,6 +273,8 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		// Validate field name
+		// shouldn't be here should in some other function made it really hard to understand what this code is ultimately doing
+		// the error message doesn't have to come from this function
 		const validFields = ["dept", "id", "avg", "instructor", "title", "pass", "fail", "audit", "uuid", "year"];
 		if (!validFields.includes(field)) {
 			throw new InsightError(`Invalid field in key: ${key}`);
@@ -410,6 +412,7 @@ export default class InsightFacade implements IInsightFacade {
 			throw new InsightError("SComparison value must be a string");
 		}
 
+		//get the field name using for comparison
 		const field = InsightFacade.getFieldFromKey(key);
 		const sectionValue = InsightFacade.getSectionFieldValue(section, field);
 
@@ -420,41 +423,34 @@ export default class InsightFacade implements IInsightFacade {
 		return InsightFacade.matchesWildcard(sectionValue, value);
 	}
 
+	// require text as the field's value and pattern as the input in where
+	// output true if the string match the pattern including wildcard cases
 	public static matchesWildcard(text: string, pattern: string): boolean {
-		// Handle wildcard patterns
 		const startsWithWildcard = pattern.startsWith("*");
 		const endsWithWildcard = pattern.endsWith("*");
 
+		// Ensure no internal '*'s except possibly first and last
+		const inner = pattern.slice(startsWithWildcard ? 1 : 0, endsWithWildcard ? -1 : pattern.length);
+		if (inner.includes("*")) {
+			throw new InsightError("Wildcards can only be at start/end of string");
+		}
+
 		if (startsWithWildcard && endsWithWildcard) {
-			// *pattern* - contains
-			const middle = pattern.slice(1, -1);
-			if (middle.includes("*")) {
-				throw new InsightError("Wildcards can only be at start/end of string");
-			}
-			return text.includes(middle);
+			// *pattern* → contains
+			return text.includes(inner);
 		} else if (startsWithWildcard) {
-			// *pattern - ends with
-			const suffix = pattern.slice(1);
-			if (suffix.includes("*")) {
-				throw new InsightError("Wildcards can only be at start/end of string");
-			}
-			return text.endsWith(suffix);
+			// *pattern → ends with
+			return text.endsWith(inner);
 		} else if (endsWithWildcard) {
-			// pattern* - starts with
-			const prefix = pattern.slice(0, -1);
-			if (prefix.includes("*")) {
-				throw new InsightError("Wildcards can only be at start/end of string");
-			}
-			return text.startsWith(prefix);
+			// pattern* → starts with
+			return text.startsWith(inner);
 		} else {
 			// exact match
-			if (pattern.includes("*")) {
-				throw new InsightError("Wildcards can only be at start/end of string");
-			}
 			return text === pattern;
 		}
 	}
 
+	// extract dataset Name from the key string
 	public static getFieldFromKey(key: string): string {
 		const parts = key.split("_");
 		if (parts.length !== 2) {

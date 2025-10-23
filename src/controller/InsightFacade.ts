@@ -509,7 +509,13 @@ export default class InsightFacade implements IInsightFacade {
 				const bValue = b[orderKey];
 
 				if (typeof aValue === "string" && typeof bValue === "string") {
-					return aValue.localeCompare(bValue);
+					if (aValue === bValue) {
+						return 0;
+					}
+					if (aValue < bValue) {
+						return -1;
+					}
+					return 1;
 				} else if (typeof aValue === "number" && typeof bValue === "number") {
 					return aValue - bValue;
 				} else {

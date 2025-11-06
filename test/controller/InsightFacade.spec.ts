@@ -444,6 +444,10 @@ describe("InsightFacade", function () {
 		it("[valid/wildcardFrontOnly.json] wildcard front only", checkQuery);
 		it("[valid/yearOrder.json] year order", checkQuery);
 		it("[valid/testRoomsTransformations.json] testRoomsTransformation", checkQuery);
+		it("[valid/getCount.json] getCount", checkQuery);
+		it("[valid/getMax.json] getMax", checkQuery);
+		it("[valid/getMin.json] getMin", checkQuery);
+		it("[valid/getSum.json] getSum", checkQuery);
 	});
 
 	describe("PerformQueryRoom", function () {
@@ -489,9 +493,7 @@ describe("InsightFacade", function () {
 			sections = await getContentFromArchives("campus.zip");
 			// Add the datasets to InsightFacade once.
 			// Will *fail* if there is a problem reading ANY dataset.
-			const loadDatasetPromises: Promise<string[]>[] = [
-				facade.addDataset("rooms", sections, InsightDatasetKind.Sections),
-			];
+			const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", sections, InsightDatasetKind.Rooms)];
 
 			try {
 				await Promise.all(loadDatasetPromises);

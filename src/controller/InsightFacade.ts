@@ -477,7 +477,28 @@ export default class InsightFacade implements IInsightFacade {
 		// Validate field name
 		// shouldn't be here should in some other function made it really hard to understand what this code is ultimately doing
 		// the error message doesn't have to come from this function
-		const validFields = ["dept", "id", "avg", "instructor", "title", "pass", "fail", "audit", "uuid", "year"];
+		const validFields = [
+			"dept",
+			"id",
+			"avg",
+			"instructor",
+			"title",
+			"pass",
+			"fail",
+			"audit",
+			"uuid",
+			"year",
+			"name",
+			"shortname",
+			"number",
+			"address",
+			"lat",
+			"lon",
+			"seats",
+			"type",
+			"furniture",
+			"href",
+		];
 		if (!validFields.includes(field)) {
 			throw new InsightError(`Invalid field in key: ${key}`);
 		}
@@ -914,10 +935,6 @@ export default class InsightFacade implements IInsightFacade {
 		};
 
 		extractDatasetIds(query);
-
-		if (datasetIds.size > 1) {
-			throw new InsightError("Query can only reference a single dataset.");
-		}
 	}
 	public static isNumericField(field: string): boolean {
 		const numericFields = ["avg", "pass", "fail", "audit", "year", "lat", "lon", "seats"];

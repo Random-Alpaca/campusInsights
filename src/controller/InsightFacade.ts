@@ -10,7 +10,9 @@ import {
 } from "./IInsightFacade";
 import fs from "fs-extra";
 import { Section } from "./section";
-
+import JSZip from "jszip";
+import { SectionDataManager } from "./SectionDataManager";
+import { RoomDataManager } from "./RoomDataManager";
 interface ParsedQuery {
 	datasetId: string;
 	where: any;
@@ -22,7 +24,8 @@ interface ParsedOptions {
 	order?: string;
 }
 
-const DATA_DIR = __dirname + "/../../data";
+const SECTION_DATA_DIR = __dirname + "/../../data/sections";
+const ROOM_DATA_DIR = __dirname + "/../../data/rooms";
 
 export default class InsightFacade implements IInsightFacade {
 	// require id to be a non-empty string without underscores
@@ -30,7 +33,8 @@ export default class InsightFacade implements IInsightFacade {
 	//         kind to be either InsightDatasetKind.Sections or InsightDatasetKind.Rooms
 	// return promise object that contains an array of ids of all currently added datasets
 	public async addDataset(id: string, content: string, kind: InsightDatasetKind): Promise<string[]> {
-		await fs.ensureDir(DATA_DIR);
+		await Promise.all([fs.ensureDir(SECTION_DATA_DIR), fs.ensureDir(ROOM_DATA_DIR)]);
+
 		if (!this.isIdValid(id)) {
 			throw new InsightError(`Invalid dataset id: ${id}`);
 		}
@@ -42,7 +46,16 @@ export default class InsightFacade implements IInsightFacade {
 		}
 
 		try {
-			const manager = new DataManager(id, kind, 0);
+			let manager: DataManager;
+
+			if (kind === InsightDatasetKind.Sections) {
+				manager = new SectionDataManager(id, kind, 0);
+			} else if (kind === InsightDatasetKind.Rooms) {
+				manager = new RoomDataManager(id, kind, 0);
+			} else {
+				throw new InsightError(`Invalid dataset kind: ${kind}`);
+			}
+
 			await manager.readZip(content);
 			return await this.addToMemory(manager);
 		} catch (err: any) {
@@ -59,15 +72,20 @@ export default class InsightFacade implements IInsightFacade {
 			throw new InsightError(`Invalid dataset id: ${id}`);
 		}
 
-		await fs.ensureDir(DATA_DIR);
-		const path = `${DATA_DIR}/${id}.json`;
+		await Promise.all([fs.ensureDir(SECTION_DATA_DIR), fs.ensureDir(ROOM_DATA_DIR)]);
+		const sectionPath = `${SECTION_DATA_DIR}/${id}.json`;
+		const roomPath = `${ROOM_DATA_DIR}/${id}.json`;
 
 		if (!(await this.idExists(id))) {
 			throw new NotFoundError(`Dataset with id '${id}' not found`);
 		}
 
 		try {
-			await fs.remove(path);
+			if (await fs.pathExists(sectionPath)) {
+				await fs.remove(sectionPath);
+			} else if (await fs.pathExists(roomPath)) {
+				await fs.remove(roomPath);
+			}
 			return id;
 		} catch (err: any) {
 			throw new InsightError(`Failed to remove dataset: ${err.message || err}`);
@@ -116,37 +134,48 @@ export default class InsightFacade implements IInsightFacade {
 
 	public async listDatasets(): Promise<InsightDataset[]> {
 		try {
-			await fs.ensureDir(DATA_DIR);
-			const files = await fs.readdir(DATA_DIR);
+			await Promise.all([fs.ensureDir(SECTION_DATA_DIR), fs.ensureDir(ROOM_DATA_DIR)]);
+			const [sectionFiles, roomFiles] = await Promise.all([fs.readdir(SECTION_DATA_DIR), fs.readdir(ROOM_DATA_DIR)]);
 
-			// Create array of promises for file reading and parsing
-			const datasetPromises = files.map(async (file) => {
-				const data = await fs.readFile(`${DATA_DIR}/${file}`, "utf-8");
+			const loadDatasetFile = async (dir: string, file: string, kind: InsightDatasetKind) => {
+				const data = await fs.readFile(`${dir}/${file}`, "utf-8");
 				const parsed = JSON.parse(data);
-
-				if (!parsed.InsightDataset) {
-					return null;
-				}
-
+				if (!parsed.InsightDataset) return null;
 				const info = parsed.InsightDataset;
 				return {
 					id: info.id,
-					kind: InsightDatasetKind.Sections,
+					kind,
 					numRows: info.numRow,
 				};
-			});
+			};
 
-			// Wait for all promises to resolve
-			const results = await Promise.all(datasetPromises);
+			const sectionPromises = sectionFiles.map((f) =>
+				loadDatasetFile(SECTION_DATA_DIR, f, InsightDatasetKind.Sections)
+			);
+			const roomPromises = roomFiles.map((f) => loadDatasetFile(ROOM_DATA_DIR, f, InsightDatasetKind.Rooms));
 
-			// Filter out null values from invalid datasets
-			return results.filter((dataset): dataset is InsightDataset => dataset !== null);
+			const all = await Promise.all([...sectionPromises, ...roomPromises]);
+			return all.filter((d): d is InsightDataset => d !== null);
 		} catch (err: any) {
 			throw new InsightError(`Failed to list datasets: ${err.message || err}`);
 		}
 	}
 
 	// ---------- Helpers ----------
+
+	// require content as a base64 string of the zip file
+	// return promise object that contains the folder named courses
+	// throw InsightError when no courses folder found
+	// public async loadSectionFolder(data: string): Promise<JSZip> {
+	// 	const zip = new JSZip();
+	// 	const loadedZip = await zip.loadAsync(data, { base64: true });
+
+	// 	const coursesFolder = loadedZip.folder("courses");
+	// 	if (!coursesFolder) {
+	// 		throw new InsightError("No courses folder found in zip");
+	// 	}
+	// 	return coursesFolder;
+	// }
 	// require id to be a non-empty string without underscores
 	// return true if id is valid
 	// return false if id is invalid
@@ -158,7 +187,11 @@ export default class InsightFacade implements IInsightFacade {
 	//return true if id exists in DATA_DIR
 	//return false if id doesn't exist in DATA_DIR
 	private async idExists(id: string): Promise<boolean> {
-		return fs.pathExists(`${DATA_DIR}/${id}.json`);
+		const [inSections, inRooms] = await Promise.all([
+			fs.pathExists(`${SECTION_DATA_DIR}/${id}.json`),
+			fs.pathExists(`${ROOM_DATA_DIR}/${id}.json`),
+		]);
+		return inSections || inRooms;
 	}
 
 	//require content to be a non-empty string
@@ -174,10 +207,14 @@ export default class InsightFacade implements IInsightFacade {
 	//throw InsightError when cannot write to disk for any reason
 	private async addToMemory(manager: DataManager): Promise<string[]> {
 		try {
-			await fs.ensureDir(DATA_DIR);
+			const targetDir =
+				manager.getInsightDataset().kind === InsightDatasetKind.Rooms ? ROOM_DATA_DIR : SECTION_DATA_DIR;
 
-			const dataString = await manager.unparsingFromSection();
-			await fs.writeFile(`${DATA_DIR}/${manager.insightDataset.id}.json`, dataString);
+			await fs.ensureDir(targetDir);
+
+			const dataString = await manager.unparsing();
+			await fs.writeFile(`${targetDir}/${manager.getInsightDataset().id}.json`, dataString);
+
 			return await this.getallIds();
 		} catch (err: any) {
 			throw new InsightError(`Failed to write dataset: ${err.message || err}`);
@@ -284,7 +321,7 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	private async loadDataset(datasetId: string): Promise<Section[]> {
-		const datasetPath = `${DATA_DIR}/${datasetId}.json`;
+		const datasetPath = `${SECTION_DATA_DIR}/${datasetId}.json`;
 
 		try {
 			if (!(await fs.pathExists(datasetPath))) {
@@ -555,5 +592,3 @@ export default class InsightFacade implements IInsightFacade {
 		}
 	}
 }
-
-// substantial parts of this code were produced using ChatGPT

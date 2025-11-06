@@ -1,11 +1,11 @@
 import { InsightDatasetKind, InsightError } from "../../src/controller/IInsightFacade";
-import { DataManager } from "../../src/controller/DataManager";
 import InsightFacade from "../../src/controller/InsightFacade";
 import { clearDisk, getContentFromArchives } from "../TestUtil";
 
 import { expect, use } from "chai";
 import chaiAsPromised from "chai-as-promised";
 import { Section } from "../../src/controller/section";
+import { SectionDataManager } from "../../src/controller/SectionDataManager";
 
 use(chaiAsPromised);
 
@@ -35,7 +35,7 @@ describe("InsightFacade Units", function () {
 	beforeEach(async function () {});
 	it("DataManager should reject if file contain result invalid structure(not an array)", async function () {
 		try {
-			const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
+			const newManager = new SectionDataManager("course125", InsightDatasetKind.Sections, 0);
 			await newManager.parsingIntoSection({ result: {} });
 			expect.fail("should have thrown!");
 		} catch (err) {
@@ -44,7 +44,7 @@ describe("InsightFacade Units", function () {
 	});
 	it("DataManager should reject if course folder doesn't exist)", async function () {
 		try {
-			const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
+			const newManager = new SectionDataManager("course125", InsightDatasetKind.Sections, 0);
 			await newManager.loadFolder(veryEmpty);
 			expect.fail("should have thrown!");
 		} catch (err) {
@@ -52,7 +52,7 @@ describe("InsightFacade Units", function () {
 		}
 	});
 	it("DataManager should pass if course folder does exist)", async function () {
-		const newManager = new DataManager("course125", InsightDatasetKind.Sections, 0);
+		const newManager = new SectionDataManager("course125", InsightDatasetKind.Sections, 0);
 		const result = await newManager.loadFolder(oneValid);
 		expect(typeof result === "object");
 	});

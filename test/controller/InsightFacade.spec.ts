@@ -32,7 +32,7 @@ describe("InsightFacade", function () {
 	let notValidText: string;
 	let veryEmpty: string;
 	let noCourseFolder: string;
-
+	let rooms: string;
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("pair.zip");
@@ -41,6 +41,7 @@ describe("InsightFacade", function () {
 		notValidText = await getContentFromArchives("notValidText.zip");
 		veryEmpty = await getContentFromArchives("veryempty.zip");
 		noCourseFolder = await getContentFromArchives("noCourseFolder.zip");
+		rooms = await getContentFromArchives("campus.zip");
 
 		//Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
@@ -201,25 +202,34 @@ describe("InsightFacade", function () {
 			facade = new InsightFacade();
 		});
 		it("should return an empty array due to empty", async function () {
-			try {
-				const result = await facade.listDatasets();
-				expect(result).to.be.empty;
-			} catch (err) {
-				expect.fail("should not have thrown!");
-				console.log(err);
-			}
+			const result = await facade.listDatasets();
+			expect(result).to.be.empty;
 		});
 		it("should return a thing due to has thing", async function () {
-			try {
-				await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
-				const result = await facade.listDatasets();
-				expect(result).has.length(1);
-			} catch (err) {
-				expect.fail("should not have thrown!");
-				console.log(err);
-			}
+			await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
+			const result = await facade.listDatasets();
+			expect(result).has.length(1);
+
 		});
-	});
+		it("should return one things in each sections and rooms folder", async function () {
+			await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
+			await facade.addDataset("room123", rooms, InsightDatasetKind.Rooms);
+			const result = await facade.listDatasets();
+			expect(result).has.length(2);
+
+		});
+		it ("should return one room", async function () {
+			await facade.addDataset("room123", rooms, InsightDatasetKind.Rooms);
+			const result = await facade.listDatasets();
+			expect(result).has.length(1);
+		});
+		it ("should return empty list after removing the only dataset", async function () {
+			await facade.addDataset("section1", rooms, InsightDatasetKind.Rooms);
+			const result = await facade.removeDataset("room123");
+			expect(result).to.equal("room123");
+			const listResult = await facade.listDatasets();
+			expect(listResult).to.be.empty;
+		});
 
 	describe("RemoveDataset", function () {
 		beforeEach(async function () {

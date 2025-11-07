@@ -462,7 +462,7 @@ describe("InsightFacade Units", function () {
 					uuid: "12345",
 					year: 2021,
 				};
-				const result = InsightFacade.getSectionFieldValue(newSection, "bleh");
+				InsightFacade.getSectionFieldValue(newSection, "bleh");
 				expect.fail("should have thrown");
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);

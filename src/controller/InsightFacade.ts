@@ -10,9 +10,9 @@ import {
 } from "./IInsightFacade";
 import fs from "fs-extra";
 import { Section } from "./section";
-import JSZip from "jszip";
 import { SectionDataManager } from "./SectionDataManager";
 import { RoomDataManager } from "./RoomDataManager";
+
 interface ParsedQuery {
 	datasetId: string;
 	where: any;
@@ -162,7 +162,11 @@ export default class InsightFacade implements IInsightFacade {
 			await Promise.all([fs.ensureDir(SECTION_DATA_DIR), fs.ensureDir(ROOM_DATA_DIR)]);
 			const [sectionFiles, roomFiles] = await Promise.all([fs.readdir(SECTION_DATA_DIR), fs.readdir(ROOM_DATA_DIR)]);
 
-			const loadDatasetFile = async (dir: string, file: string, kind: InsightDatasetKind) => {
+			const loadDatasetFile = async (
+				dir: string,
+				file: string,
+				kind: InsightDatasetKind
+			): Promise<InsightDataset | null> => {
 				const data = await fs.readFile(`${dir}/${file}`, "utf-8");
 				const parsed = JSON.parse(data);
 				if (!parsed.InsightDataset) return null;
@@ -174,10 +178,10 @@ export default class InsightFacade implements IInsightFacade {
 				};
 			};
 
-			const sectionPromises = sectionFiles.map((f) =>
+			const sectionPromises = sectionFiles.map(async (f) =>
 				loadDatasetFile(SECTION_DATA_DIR, f, InsightDatasetKind.Sections)
 			);
-			const roomPromises = roomFiles.map((f) => loadDatasetFile(ROOM_DATA_DIR, f, InsightDatasetKind.Rooms));
+			const roomPromises = roomFiles.map(async (f) => loadDatasetFile(ROOM_DATA_DIR, f, InsightDatasetKind.Rooms));
 
 			const all = await Promise.all([...sectionPromises, ...roomPromises]);
 			return all.filter((d): d is InsightDataset => d !== null);

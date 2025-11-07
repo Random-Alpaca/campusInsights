@@ -487,7 +487,7 @@ describe("InsightFacade", function () {
 				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
 			}
 			expect(result.length).to.equal(expected.length);
-			// expect(result).to.have.deep.members(expected);
+			expect(result).to.have.deep.members(expected);
 		}
 
 		before(async function () {
@@ -510,8 +510,9 @@ describe("InsightFacade", function () {
 
 		// Examples demonstrating how to test performQuery using the JSON Test Queries.
 		// The relative path to the query file must be given in square brackets.
-		it("[valid/roomsBasic.json] roomsBasic", checkQuery);
+
 		it("[valid/dMPMore20.json] DMP More 20", checkQuery);
+		it("[valid/validAllRooms.json] valid all rooms", checkQuery);
 		it("[valid/downSortTransform.json] Down Sort Transform", checkQuery);
 		it("[invalid/invalidEmptyOrder.json] invalid empty order", checkQuery);
 		it("[invalid/invalidSideOrder.json] invalid side order", checkQuery);

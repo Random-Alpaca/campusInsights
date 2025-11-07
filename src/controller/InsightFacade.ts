@@ -527,7 +527,6 @@ export default class InsightFacade implements IInsightFacade {
 
 			const dataString = await fs.readFile(datasetPath, "utf-8");
 			const parsed = JSON.parse(dataString);
-
 			if (!parsed.result || !Array.isArray(parsed.result)) {
 				throw new InsightError(`Invalid dataset format for ${datasetId}`);
 			}

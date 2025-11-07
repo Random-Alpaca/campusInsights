@@ -97,9 +97,9 @@ export function extractIndexTableData(indexTable: any): Building[] {
 
 		if (code && buildingName && address) {
 			data.push({
-				shortname: code,
-				fullname: buildingName,
-				address: address,
+				shortname: code.trim(),
+				fullname: buildingName.trim(),
+				address: address.trim(),
 			});
 		}
 	}
@@ -128,19 +128,19 @@ export async function extractFileTableData(fileTable: any, building: Building): 
 		const roomType = getTextFromChildNodes(cells, "views-field-field-room-type");
 		const href = getHrefByClass(cells, "views-field-nothing");
 
-		if (roomNumber && capacity && furniture && roomType && href) {
+		if (roomNumber && capacity && roomType && furniture && href) {
 			data.push({
 				fullname: building.fullname,
 				shortname: building.shortname,
-				number: roomNumber,
-				name: `${building.shortname}_${roomNumber}`,
+				number: roomNumber.trim(),
+				name: `${building.shortname}_${roomNumber.trim()}`,
 				address: building.address,
 				lat: Number(geo.lat),
 				lon: Number(geo.lon),
-				seats: Number(capacity),
-				type: roomType,
-				furniture: furniture,
-				href: href,
+				seats: Number(capacity.trim()),
+				type: roomType.trim(),
+				furniture: furniture.trim(),
+				href: href.trim(),
 			});
 		}
 	}
@@ -153,7 +153,7 @@ function getTextFromChildNodes(cells: any[], className: string): string {
 	for (const cell of cells) {
 		const c = cell.attrs?.find((a: any) => a.name === "class")?.value || "";
 		if (c.split(" ").includes(className) || c.includes(className)) {
-			return getTextContent(cell);
+			return getTextContent(cell) + " ";
 		}
 	}
 	return "";

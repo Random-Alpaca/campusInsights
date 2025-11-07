@@ -5,9 +5,14 @@ import { Room } from "./Room";
 import { GeoResponse, fetchGeoLocation } from "./geolocation";
 
 // Helper: recursively find all elements by tag name
+//require base64 string of html content
+//return parsed html object
 export function htmlParser(html: string): any {
 	return parse(html);
 }
+// Helper: get all descendants by node name
+// require node object, node name string, optional found array
+// return array of found nodes
 function getDescendantsByNodeName(node: any, nName: string, found: any[] = []): any[] {
 	if (!node?.childNodes) return found;
 	for (const child of node.childNodes) {
@@ -20,6 +25,8 @@ function getDescendantsByNodeName(node: any, nName: string, found: any[] = []): 
 }
 
 // Helper: get text inside node (first non-empty)
+// require node object
+// return string of text content
 function getTextContent(node: any): string {
 	if (!node) return "";
 	if (node.nodeName === "#text" && node.value.trim().length > 0) {
@@ -39,9 +46,8 @@ function getTables(node: any): any[] {
 	return getDescendantsByNodeName(node, "table");
 }
 
-/**
- * Extracts the valid index table (Code, Building, Address)
- */
+// reuires parsed HTML object
+// returns the valid index table (Code, Building, Address)
 export function getIndexTableNode(htmlparsed: any): any | null {
 	const tables = getTables(htmlparsed);
 	if (tables.length === 0) return null;
@@ -57,9 +63,8 @@ export function getIndexTableNode(htmlparsed: any): any | null {
 	return null;
 }
 
-/**
- * Extracts the valid building file table (Room, Capacity, Furniture Type)
- */
+// reuires parsed HTML object
+// returns the valid room table node or null if there is no table that matches the expected headers
 export function getFileTableNode(htmlparsed: any): any | null {
 	const tables = getTables(htmlparsed);
 	if (tables.length === 0) return null;

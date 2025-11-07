@@ -114,7 +114,7 @@ export class SectionDataManager extends DataManager {
 		const result = {
 			InsightDataset: {
 				id: this.insightDataset.id,
-				kind: "sections",
+				kind: this.insightDataset.kind,
 				numRow: this.insightDataset.numRows,
 			},
 			result: this.sections,

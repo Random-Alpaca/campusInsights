@@ -393,6 +393,7 @@ describe("InsightFacade", function () {
 		it("[invalid/numberOptions.json] number order", checkQuery);
 		it("[invalid/emptyOrder.json] empty options", checkQuery);
 		it("[invalid/emptyColumns.json] empty columns", checkQuery);
+		it("[invalid/invalidApply.json] invalidApply", checkQuery);
 
 		it("[valid/allCpsc.json] all cpsc", checkQuery);
 		it("[valid/allSectionId.json] all section id", checkQuery);
@@ -509,5 +510,7 @@ describe("InsightFacade", function () {
 		// Examples demonstrating how to test performQuery using the JSON Test Queries.
 		// The relative path to the query file must be given in square brackets.
 		it("[valid/roomsBasic.json] roomsBasic", checkQuery);
+		it("[valid/dMPMore20.json] DMP More 20", checkQuery);
+		it("[valid/downSortTransform.json] Down Sort Transform", checkQuery);
 	});
 });

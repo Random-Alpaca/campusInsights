@@ -66,6 +66,22 @@ describe("InsightFacade Units", function () {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
+		it("should throw error with invalid dataset id", async function () {
+			try {
+				InsightFacade.extractDatasetId("h_");
+				expect.fail("should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceof(InsightError);
+			}
+		});
+		it("should throw error with invalid dataset id extra space", async function () {
+			try {
+				InsightFacade.extractDatasetId("h_ ");
+				expect.fail("should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceof(InsightError);
+			}
+		});
 		it("should throw error related to invalid wildcard start and end", async function () {
 			try {
 				InsightFacade.matchesWildcard("hello", "*e*l*");
@@ -209,6 +225,14 @@ describe("InsightFacade Units", function () {
 		it("should not pass empty WHERE parse", async function () {
 			try {
 				InsightFacade.parseQuery({ WHERE: "hi", OPTIONS: {} });
+				expect.fail("should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceof(InsightError);
+			}
+		});
+		it("should not pass invalid dataset load", async function () {
+			try {
+				InsightFacade.loadDataset("hidasdjasidoasjdasodjasid");
 				expect.fail("should have thrown");
 			} catch (err) {
 				expect(err).to.be.instanceof(InsightError);

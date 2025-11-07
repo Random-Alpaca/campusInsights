@@ -1,0 +1,54 @@
+{
+	"title": "DMP More 20",
+	"input": {
+		"WHERE": {
+			"AND": [
+				{
+					"IS": {
+						"rooms_shortname": "DMP"
+					}
+				},
+				{
+					"GT": {
+						"rooms_seats": 20
+					}
+				}
+			]
+		},
+		"OPTIONS": {
+			"COLUMNS": [
+				"rooms_name",
+				"rooms_seats",
+				"rooms_address"
+			]
+		}
+	},
+	"errorExpected": false,
+	"expected": [
+		{
+			"rooms_name": "DMP_101",
+			"rooms_seats": 40,
+			"rooms_address": "6245 Agronomy Road V6T 1Z4"
+		},
+		{
+			"rooms_name": "DMP_110",
+			"rooms_seats": 120,
+			"rooms_address": "6245 Agronomy Road V6T 1Z4"
+		},
+		{
+			"rooms_name": "DMP_201",
+			"rooms_seats": 40,
+			"rooms_address": "6245 Agronomy Road V6T 1Z4"
+		},
+		{
+			"rooms_name": "DMP_301",
+			"rooms_seats": 80,
+			"rooms_address": "6245 Agronomy Road V6T 1Z4"
+		},
+		{
+			"rooms_name": "DMP_310",
+			"rooms_seats": 160,
+			"rooms_address": "6245 Agronomy Road V6T 1Z4"
+		}
+	]
+}

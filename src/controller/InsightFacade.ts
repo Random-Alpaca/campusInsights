@@ -126,7 +126,7 @@ export default class InsightFacade implements IInsightFacade {
 			const parsedQuery = InsightFacade.parseQuery(queryObj);
 
 			// Step 3: Load dataset from disk
-			const data = await this.loadDataset(parsedQuery.datasetId);
+			const data = await InsightFacade.loadDataset(parsedQuery.datasetId);
 
 			// Step 4: Apply WHERE filters
 			const filteredData = this.applyFilters(data, parsedQuery.where);
@@ -506,7 +506,7 @@ export default class InsightFacade implements IInsightFacade {
 		return datasetId;
 	}
 
-	private async loadDataset(datasetId: string): Promise<Section[]> {
+	public static async loadDataset(datasetId: string): Promise<Section[]> {
 		const datasetPath = `${SECTION_DATA_DIR}/${datasetId}.json`;
 
 		try {

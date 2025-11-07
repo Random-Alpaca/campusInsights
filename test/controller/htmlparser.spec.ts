@@ -1,6 +1,6 @@
-import { InsightDatasetKind, InsightError } from "../../src/controller/IInsightFacade";
+import { InsightError } from "../../src/controller/IInsightFacade";
 
-import { clearDisk, getContentFromArchives } from "../TestUtil";
+import { clearDisk } from "../TestUtil";
 import { expect, use } from "chai";
 import chaiAsPromised from "chai-as-promised";
 use(chaiAsPromised);

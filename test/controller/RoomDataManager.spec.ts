@@ -56,7 +56,7 @@ describe("InsightFacade", function () {
 		});
 		it("should throw InsightError when given veryempty.zip", async function () {
 			try {
-				const result = await roomManager.loadFolder(empty);
+				await roomManager.loadFolder(empty);
 				expect.fail("should have thrown an InsightError because there is no rooms folder");
 			} catch (err) {
 				expect(err);
@@ -68,7 +68,7 @@ describe("InsightFacade", function () {
 		});
 		it("should throw InsightError when given zip with no campus files", async function () {
 			try {
-				const result = await roomManager.loadFolder(noCampus);
+				await roomManager.loadFolder(noCampus);
 				expect.fail("should have thrown an InsightError because there is no campus folder");
 			} catch (err) {
 				expect(err);
@@ -76,7 +76,7 @@ describe("InsightFacade", function () {
 		});
 		it("should throw InsightError when given zip with no discover files", async function () {
 			try {
-				const result = await roomManager.loadFolder(noDiscover);
+				await roomManager.loadFolder(noDiscover);
 				expect.fail("should have thrown an InsightError because there is no discover folder");
 			} catch (err) {
 				expect(err);
@@ -103,7 +103,7 @@ describe("InsightFacade", function () {
 		});
 		it("should throw InsightError when given veryempty.zip", async function () {
 			try {
-				const result = await roomManager.loadIndex(empty);
+				await roomManager.loadIndex(empty);
 				expect.fail("should have thrown an InsightError because there is no index.htm file");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -111,7 +111,7 @@ describe("InsightFacade", function () {
 		});
 		it("should throw InsightError when given zip with no index.htm file", async function () {
 			try {
-				const result = await roomManager.loadIndex(noIndex);
+				await roomManager.loadIndex(noIndex);
 				expect.fail("should have thrown an InsightError because there is no index.htm file");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);

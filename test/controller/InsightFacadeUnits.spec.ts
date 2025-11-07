@@ -222,5 +222,235 @@ describe("InsightFacade Units", function () {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
+		it("should return dept", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "dept");
+				expect(result).to.be.equal("CPSC");
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should return dept", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "id");
+				expect(result).to.be.equal("110");
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should return avg", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "avg");
+				expect(result).to.be.equal(85);
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should return instructor", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "instructor");
+				expect(result).to.be.equal("Reid Holmes");
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should return title", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "title");
+				expect(result).to.be.equal("Intro to Software Engineering");
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should return pass", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "pass");
+				expect(result).to.be.equal(100);
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should return fail", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "fail");
+				expect(result).to.be.equal(10);
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should return audit", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "audit");
+				expect(result).to.be.equal(5);
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should return year", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "year");
+				expect(result).to.be.equal(2021);
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should return uuid", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				const result = InsightFacade.getSectionFieldValue(newSection, "uuid");
+				expect(result).to.be.equal("12345");
+			} catch (err) {
+				expect.fail("should not have thrown");
+				return err;
+			}
+		});
+		it("should fail invalid id", async function () {
+			try {
+				const newSection: Section = {
+					dept: "CPSC",
+					id: "110",
+					avg: 85,
+					instructor: "Reid Holmes",
+					title: "Intro to Software Engineering",
+					pass: 100,
+					fail: 10,
+					audit: 5,
+					uuid: "12345",
+					year: 2021,
+				};
+				InsightFacade.getSectionFieldValue(newSection, "bleh");
+				expect.fail("should have thrown");
+			} catch (err) {
+				expect(err).to.be.instanceof(InsightError);
+			}
+		});
 	});
 });

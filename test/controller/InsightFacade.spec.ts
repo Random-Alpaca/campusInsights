@@ -376,7 +376,7 @@ describe("InsightFacade", function () {
 		it("[invalid/malformed1.json] invalidValueTypeS", checkQuery);
 		it("[invalid/messInOptions.json] messinOptions", checkQuery);
 		it("[invalid/missingwhere.json] missingwhere", checkQuery);
-		// it("[invalid/multiDatasets.json] multi datasets", checkQuery);
+		it("[invalid/multiDatasets.json] multi datasets", checkQuery);
 		it("[invalid/noOptions.json] no options", checkQuery);
 		it("[invalid/optionsEmpty.json] optionsEmpty", checkQuery);
 		it("[invalid/optionsInvalid.json] optionsInvalid", checkQuery);
@@ -387,7 +387,7 @@ describe("InsightFacade", function () {
 		it("[invalid/squaredWhereInvalid.json] squared where invalid", checkQuery);
 		it("[invalid/toobigempty.json] toobigempty", checkQuery);
 		it("[invalid/tOOLARGE.json] TOO LARGE", checkQuery);
-		// it("[invalid/whereIsNotObject.json] whereIsNotObject", checkQuery);
+		it("[invalid/whereIsNotObject.json] whereIsNotObject", checkQuery);
 		it("[invalid/wildcardInvalidMid.json] wildcardInvalidMid", checkQuery);
 		it("[invalid/wrongSet.json] wrong set", checkQuery);
 		it("[invalid/numberOrder.json] number options", checkQuery);
@@ -417,7 +417,7 @@ describe("InsightFacade", function () {
 		it("[valid/highAudit.json] high audit", checkQuery);
 		it("[valid/highFail.json] high fail", checkQuery);
 		it("[valid/highPass.json] high pass", checkQuery);
-		// it("[valid/highYear.json] high year", checkQuery);
+		it("[valid/highYear.json] high year", checkQuery);
 		it("[valid/idOrder.json] id order", checkQuery);
 		it("[valid/instructorOrder.json] instructor order", checkQuery);
 		it("[valid/lessSeven.json] less seven", checkQuery);
@@ -425,7 +425,7 @@ describe("InsightFacade", function () {
 		it("[valid/orGtAvgGtPass.json] or gt avg gt pass", checkQuery);
 		it("[valid/orGtFailGtAudit.json] or gt fail gt audit", checkQuery);
 		it("[valid/orGtFailGtPass.json] or gt fail gt pass", checkQuery);
-		// it("[valid/orGtYearGtAudit.json] or gt year gt audit", checkQuery);
+		it("[valid/orGtYearGtAudit.json] or gt year gt audit", checkQuery);
 		it("[valid/orIsCpscGtPass.json] or is cpsc gt pass", checkQuery);
 		it("[valid/orIsIdGtPass.json] or is id gt pass", checkQuery);
 		it("[valid/orIsInstructorGtPass.json] or is instructor gt pass", checkQuery);
@@ -444,5 +444,71 @@ describe("InsightFacade", function () {
 		it("[valid/wildcardBackOnly.json] wildcard back only", checkQuery);
 		it("[valid/wildcardFrontOnly.json] wildcard front only", checkQuery);
 		it("[valid/yearOrder.json] year order", checkQuery);
+		it("[valid/testRoomsTransformations.json] testRoomsTransformation", checkQuery);
+		it("[valid/getCount.json] getCount", checkQuery);
+		it("[valid/getMax.json] getMax", checkQuery);
+		it("[valid/getMin.json] getMin", checkQuery);
+		it("[valid/getSum.json] getSum", checkQuery);
+	});
+
+	describe("PerformQueryRoom", function () {
+		/**
+		 * Loads the TestQuery specified in the test name and asserts the behaviour of performQuery.
+		 *
+		 * Note: the 'this' parameter is automatically set by Mocha and contains information about the test.
+		 */
+		async function checkQuery(this: Mocha.Context): Promise<void> {
+			if (!this.test) {
+				throw new Error(
+					"Invalid call to checkQuery." +
+						"Usage: 'checkQuery' must be passed as the second parameter of Mocha's it(..) function." +
+						"Do not invoke the function directly."
+				);
+			}
+			// Destructuring assignment to reduce property accesses
+			const { input, expected, errorExpected } = await loadTestQuery(this.test.title);
+			let result: InsightResult[] = []; // dummy value before being reassigned
+			try {
+				result = await facade.performQuery(input);
+				//console.log(result);
+			} catch (err) {
+				if (!errorExpected) {
+					expect.fail(`performQuery threw unexpected error: ${err}`);
+				}
+				if (expected === "ResultTooLargeError") {
+					expect(err).to.be.instanceof(ResultTooLargeError);
+				} else {
+					expect(err).to.be.instanceof(InsightError);
+				}
+				return;
+			}
+			if (errorExpected) {
+				expect.fail(`performQuery resolved when it should have rejected with ${expected}`);
+			}
+			expect(result.length).to.equal(expected.length);
+			// expect(result).to.have.deep.members(expected);
+		}
+
+		before(async function () {
+			facade = new InsightFacade();
+			sections = await getContentFromArchives("campus.zip");
+			// Add the datasets to InsightFacade once.
+			// Will *fail* if there is a problem reading ANY dataset.
+			const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", sections, InsightDatasetKind.Rooms)];
+
+			try {
+				await Promise.all(loadDatasetPromises);
+			} catch (err) {
+				throw new Error(`In PerformQuery Before hook, dataset(s) failed to be added. \n${err}`);
+			}
+		});
+
+		after(async function () {
+			await clearDisk();
+		});
+
+		// Examples demonstrating how to test performQuery using the JSON Test Queries.
+		// The relative path to the query file must be given in square brackets.
+		it("[valid/roomsBasic.json] roomsBasic", checkQuery);
 	});
 });

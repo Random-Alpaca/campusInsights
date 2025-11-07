@@ -111,7 +111,7 @@ export async function extractFileTableData(fileTable: any, building: Building): 
 	try {
 		geo = await fetchGeoLocation(building.address);
 	} catch (error) {
-		throw new InsightError(`Failed to get geolocation for ${building.address}`);
+		throw new InsightError(`Failed to get geolocation for ${building.address}, error: ${error}`);
 	}
 
 	for (const row of rows) {

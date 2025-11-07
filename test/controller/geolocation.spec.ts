@@ -4,10 +4,10 @@ import chaiAsPromised from "chai-as-promised";
 import { GeoResponse, fetchGeoLocation } from "../../src/controller/geolocation";
 
 use(chaiAsPromised);
-const Hugh_Dempster = "6245 Agronomy Road V6T 1Z4";
+const HughDempster = "6245 Agronomy Road V6T 1Z4";
 describe("Geolocation Controller", function () {
 	it("should fetch geolocation for a valid address", async function () {
-		const address = Hugh_Dempster;
+		const address = HughDempster;
 		const result = await fetchGeoLocation(address);
 		expect(result).to.have.property("lat").that.is.a("number");
 		expect(result).to.have.property("lon").that.is.a("number");

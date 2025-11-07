@@ -492,7 +492,6 @@ describe("InsightFacade", function () {
 
 			before(async function () {
 				facade = new InsightFacade();
-				const rooms: string = await getContentFromArchives("campus.zip");
 				const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms)];
 
 				try {

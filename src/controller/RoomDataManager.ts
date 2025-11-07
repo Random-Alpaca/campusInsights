@@ -120,7 +120,7 @@ export class RoomDataManager extends DataManager {
 		const result = {
 			InsightDataset: {
 				id: this.insightDataset.id,
-				kind: "rooms",
+				kind: this.insightDataset.kind,
 				numRow: this.insightDataset.numRows,
 			},
 			result: this.rooms,

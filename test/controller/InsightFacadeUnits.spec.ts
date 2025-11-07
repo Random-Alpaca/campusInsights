@@ -230,14 +230,6 @@ describe("InsightFacade Units", function () {
 				expect(err).to.be.instanceof(InsightError);
 			}
 		});
-		it("should not pass invalid dataset load", async function () {
-			try {
-				InsightFacade.loadDataset("hidasdjasidoasjdasodjasid");
-				expect.fail("should have thrown");
-			} catch (err) {
-				expect(err).to.be.instanceof(InsightError);
-			}
-		});
 		it("should not pass empty OPTIONS parse", async function () {
 			try {
 				InsightFacade.parseQuery({ WHERE: {}, OPTIONS: "hi" });

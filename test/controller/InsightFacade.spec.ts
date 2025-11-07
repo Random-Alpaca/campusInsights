@@ -511,7 +511,6 @@ describe("InsightFacade", function () {
 			facade = new InsightFacade();
 			const rom: string = await getContentFromArchives("campus.zip");
 			const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", rom, InsightDatasetKind.Rooms)];
-
 			try {
 				await Promise.all(loadDatasetPromises);
 			} catch (err) {

@@ -32,7 +32,7 @@ describe("InsightFacade", function () {
 	let notValidText: string;
 	let veryEmpty: string;
 	let noCourseFolder: string;
-
+	let rooms: string;
 	before(async function () {
 		// This block runs once and loads the datasets.
 		sections = await getContentFromArchives("pair.zip");
@@ -41,6 +41,7 @@ describe("InsightFacade", function () {
 		notValidText = await getContentFromArchives("notValidText.zip");
 		veryEmpty = await getContentFromArchives("veryempty.zip");
 		noCourseFolder = await getContentFromArchives("noCourseFolder.zip");
+		rooms = await getContentFromArchives("campus.zip");
 
 		//Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
@@ -219,7 +220,6 @@ describe("InsightFacade", function () {
 				//console.log(err);
 			}
 		});
-	});
 
 	describe("RemoveDataset", function () {
 		beforeEach(async function () {

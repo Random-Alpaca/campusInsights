@@ -173,7 +173,7 @@ export default class InsightFacade implements IInsightFacade {
 				const info = parsed.InsightDataset;
 				return {
 					id: info.id,
-					kind,
+					kind: kind,
 					numRows: info.numRow,
 				};
 			};

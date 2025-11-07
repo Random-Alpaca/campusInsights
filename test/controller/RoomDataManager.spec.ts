@@ -122,7 +122,6 @@ describe("InsightFacade", function () {
 		it("should read zip and populate rooms when given campus.zip", async function () {
 			await roomManager.readZip(rooms);
 			expect(roomManager.rooms.length).to.be.greaterThan(0);
-			//console.log(roomManager.rooms);
 		});
 		it("should throw InsightError when given veryempty.zip", async function () {
 			try {

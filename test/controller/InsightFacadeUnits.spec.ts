@@ -218,8 +218,8 @@ describe("InsightFacade Units", function () {
 				};
 				expect(InsightFacade.evaluateFilter(newSection, "bleh")).to.be.equal(true);
 			} catch (err) {
-				expect.fail("should not have thrown");
-				console.log(err);
+				expect.fail("should not have thrown", err);
+				//console.log(err);
 			}
 		});
 		it("should not pass empty WHERE parse", async function () {

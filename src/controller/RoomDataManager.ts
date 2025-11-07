@@ -2,13 +2,12 @@ import { InsightDatasetKind, InsightError } from "./IInsightFacade";
 import { Room } from "./Room";
 import JSZip from "jszip";
 import { DataManager } from "./DataManager";
-import "./NodeJsonInterface";
+
 import {
 	getIndexTableNode,
 	getFileTableNode,
 	extractIndexTableData,
 	extractFileTableData,
-	getPostalcode,
 	htmlParser,
 } from "./htmlparser";
 
@@ -33,17 +32,17 @@ export class RoomDataManager extends DataManager {
 
 		const campusFolder = loadedZip.folder("campus");
 
-		if (!campusFolder || Object.keys(campusFolder.files).length === 0) {
+		if (campusFolder === null || Object.keys(campusFolder.files).length === 0) {
 			throw new InsightError("No campus folder found in zip");
 		}
 
 		const discoverFolder = campusFolder.folder("discover");
-		if (!discoverFolder || Object.keys(discoverFolder.files).length === 0) {
+		if (discoverFolder === null || Object.keys(discoverFolder.files).length === 0) {
 			throw new InsightError("No discover folder found in campus folder");
 		}
 
 		const buildingFolder = discoverFolder.folder("buildings-and-classrooms");
-		if (!buildingFolder || Object.keys(buildingFolder.files).length === 0) {
+		if (buildingFolder === null || Object.keys(buildingFolder.files).length === 0) {
 			throw new InsightError("No buildings-and-classrooms folder found in discover folder");
 		}
 
@@ -69,35 +68,42 @@ export class RoomDataManager extends DataManager {
 	public async readZip(content: string): Promise<void> {
 		try {
 			const [indexFile, buildingFolder] = await Promise.all([this.loadIndex(content), this.loadFolder(content)]);
-			if (buildingFolder === null || Object.keys(buildingFolder.files).length === 0) {
-				throw new InsightError("Building folder could not be loaded");
-			}
+
+			// if (!buildingFolder || Object.keys(buildingFolder.files).length === 0) {
+			// 	throw new InsightError("Building folder could not be loaded");
+			// }
+
 			const parsedIndex = htmlParser(indexFile);
 			const buildingTable = getIndexTableNode(parsedIndex);
-			if (!buildingTable) {
+			if (buildingTable === null) {
 				throw new InsightError("Index.htm does not have the required headers");
 			}
 
 			const buildingList = extractIndexTableData(buildingTable);
 
-			// Map each building to a promise that loads and parses its file
+			// Process each building safely
 			const buildingPromises = buildingList.map(async (building) => {
 				const buildingFile = buildingFolder.file(`${building.shortname}.htm`);
 				if (!buildingFile) {
-					throw new InsightError(`Building file for ${building.shortname} not found`);
+					console.warn(`Building file for ${building.shortname} not found, skipping.`);
+					return []; // skip
 				}
 
 				try {
 					const buildingHtmlContent = await buildingFile.async("string");
 					const buildingParsed = htmlParser(buildingHtmlContent);
 					const roomTable = getFileTableNode(buildingParsed);
-					if (!roomTable) return [];
 
+					// 🟡 If no <table> found, skip this building
+					if (roomTable === null) {
+						return [];
+					}
+
+					// Extract valid room data
 					const roomsInBuilding = await extractFileTableData(roomTable, building);
 					return roomsInBuilding;
 				} catch (err) {
-					// console.warn(`Failed to parse building ${building.shortname}: ${err}`);
-					throw new InsightError(`Failed to parse building ${building.shortname}: ${err}`);
+					throw new InsightError(`Failed to process building file for ${building.shortname}: ${err}`);
 				}
 			});
 
@@ -118,7 +124,7 @@ export class RoomDataManager extends DataManager {
 		return this.unparsingFromRoom();
 	}
 	//return a stringified object that contains InsightDataset and the rooms
-	public async unparsingFromRoom(): Promise<string> {
+	private async unparsingFromRoom(): Promise<string> {
 		const result = {
 			InsightDataset: {
 				id: this.insightDataset.id,

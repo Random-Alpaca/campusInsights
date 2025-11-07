@@ -20,6 +20,7 @@ describe("InsightFacade", function () {
 	let noDiscover: string;
 	let noIndex: string;
 	let pngfolder: string;
+	let indexNotable: string;
 
 	before(async function () {
 		// This block runs once and loads the datasets.
@@ -30,6 +31,7 @@ describe("InsightFacade", function () {
 		noDiscover = await getContentFromArchives("noDiscover.zip");
 		noIndex = await getContentFromArchives("noIndex.zip");
 		pngfolder = await getContentFromArchives("png.zip");
+		indexNotable = await getContentFromArchives("indexNoTable.zip");
 
 		//Just in case there is anything hanging around from a previous run of the test suite
 		await clearDisk();
@@ -38,6 +40,11 @@ describe("InsightFacade", function () {
 		roomManager = new RoomDataManager("test", InsightDatasetKind.Rooms, 0);
 	});
 	describe("loadFolder", function () {
+		it("throws when zip is empty", async () => {
+			const zip = new JSZip();
+			const base64 = await zip.generateAsync({ type: "base64" });
+			await expect(roomManager.loadFolder(base64)).to.be.rejectedWith("The zip file is empty");
+		});
 		it("should load folder when given campus.zip", async function () {
 			try {
 				const result = await roomManager.loadFolder(rooms);
@@ -113,17 +120,21 @@ describe("InsightFacade", function () {
 	});
 	describe("readZip", function () {
 		it("should read zip and populate rooms when given campus.zip", async function () {
-			try {
-				await roomManager.readZip(rooms);
-				expect(roomManager.rooms.length).to.be.greaterThan(0);
-				// console.log(roomManager.rooms);
-			} catch (err) {
-				expect.fail("should have populated rooms array for campus.zip", err);
-			}
+			await roomManager.readZip(rooms);
+			expect(roomManager.rooms.length).to.be.greaterThan(0);
+			console.log(roomManager.rooms);
 		});
 		it("should throw InsightError when given veryempty.zip", async function () {
 			try {
 				await roomManager.readZip(empty);
+				expect.fail("should have thrown an InsightError because there is no rooms folder");
+			} catch (err) {
+				expect(err).to.be.instanceOf(InsightError);
+			}
+		});
+		it("should throw InsightError when given indexNoTable.zip", async function () {
+			try {
+				await roomManager.readZip(indexNotable);
 				expect.fail("should have thrown an InsightError because there is no rooms folder");
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
@@ -152,6 +163,14 @@ describe("InsightFacade", function () {
 			} catch (err) {
 				expect(err).to.be.instanceOf(InsightError);
 			}
+		});
+	});
+	describe("unparsing", function () {
+		it("should return a stringified object when unparsing", async function () {
+			await roomManager.readZip(rooms);
+			const result = await roomManager.unparsing();
+			expect(result).to.be.a("string");
+			expect(result).to.include("InsightDataset");
 		});
 	});
 });

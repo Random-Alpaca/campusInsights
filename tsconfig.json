@@ -5,7 +5,9 @@
 		"noImplicitAny": true,
 		"removeComments": true,
 		"preserveConstEnums": true,
-		"sourceMap": true
+		"sourceMap": true,
+		"module": "commonjs",
+		"moduleResolution": "node"
 	},
 	"include": [
 		"src/**/*.ts",

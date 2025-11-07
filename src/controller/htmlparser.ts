@@ -44,7 +44,7 @@ function getTables(node: any): any[] {
  */
 export function getIndexTableNode(htmlparsed: any): any | null {
 	const tables = getTables(htmlparsed);
-	if (tables.length === 0) throw new InsightError("No table found in index.html");
+	if (tables.length === 0) return null;
 
 	for (const table of tables) {
 		const headers = getDescendantsByNodeName(table, "th")
@@ -54,7 +54,7 @@ export function getIndexTableNode(htmlparsed: any): any | null {
 		const valid = expected.every((name) => headers.some((h) => h.toLowerCase().includes(name.toLowerCase())));
 		if (valid) return table;
 	}
-	throw new InsightError("No valid table with required headers in index.html");
+	return null;
 }
 
 /**
@@ -62,7 +62,7 @@ export function getIndexTableNode(htmlparsed: any): any | null {
  */
 export function getFileTableNode(htmlparsed: any): any | null {
 	const tables = getTables(htmlparsed);
-	if (tables.length === 0) throw new InsightError("No table found in building file");
+	if (tables.length === 0) return null;
 
 	for (const table of tables) {
 		const headers = getDescendantsByNodeName(table, "th")
@@ -72,7 +72,7 @@ export function getFileTableNode(htmlparsed: any): any | null {
 		const valid = expected.every((name) => headers.some((h) => h.toLowerCase().includes(name.toLowerCase())));
 		if (valid) return table;
 	}
-	throw new InsightError("No valid table with required headers in building file");
+	return null;
 }
 
 /**
@@ -164,31 +164,6 @@ function getHrefByClass(cells: any[], className: string): string {
 				if (href) return href;
 			}
 		}
-	}
-	return "";
-}
-function getnodeByAttributeValue(node: any, attrValue: string): any | null {
-	if (!node) return null;
-	if (node.attrs) {
-		for (const attr of node.attrs) {
-			if (attr.value === attrValue) {
-				return node;
-			}
-		}
-	}
-	if (node.childNodes) {
-		for (const child of node.childNodes) {
-			const result = getnodeByAttributeValue(child, attrValue);
-			if (result) return result;
-		}
-	}
-	return null;
-}
-export function getPostalcode(htmlparsed: any): string {
-	const zipcodeAttributeName = "ubc7-address-postal";
-	const zipcodeNode = getnodeByAttributeValue(htmlparsed, zipcodeAttributeName);
-	if (zipcodeNode) {
-		return getTextContent(zipcodeNode);
 	}
 	return "";
 }

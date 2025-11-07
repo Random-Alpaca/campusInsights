@@ -144,7 +144,7 @@ describe("htmlparser.ts", () => {
 				fullname: "Hugh Dempster Pavilion",
 				shortname: "HDP",
 				number: "110",
-				name: "HDP-110",
+				name: "HDP_110",
 				address: "6245 Agronomy Road V6T 1Z4",
 				lat: 49.26125,
 				lon: -123.24807,

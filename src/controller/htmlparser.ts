@@ -128,7 +128,7 @@ export async function extractFileTableData(fileTable: any, building: Building): 
 				fullname: building.fullname,
 				shortname: building.shortname,
 				number: roomNumber,
-				name: `${building.shortname}-${roomNumber}`,
+				name: `${building.shortname}_${roomNumber}`,
 				address: building.address,
 				lat: Number(geo.lat),
 				lon: Number(geo.lon),

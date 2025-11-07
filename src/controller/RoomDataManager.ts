@@ -87,8 +87,6 @@ export class RoomDataManager extends DataManager {
 					const buildingParsed = htmlParser(buildingHtmlContent);
 					const roomTable = getFileTableNode(buildingParsed);
 
-
-
 					if (roomTable === null) {
 						return [];
 					}
@@ -97,7 +95,6 @@ export class RoomDataManager extends DataManager {
 					const roomsInBuilding = await extractFileTableData(roomTable, building);
 					return roomsInBuilding;
 				} catch (err) {
-
 					throw new InsightError(`Failed to process building file for ${building.shortname}: ${err}`);
 				}
 			});

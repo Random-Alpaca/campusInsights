@@ -342,11 +342,11 @@ export default class InsightFacade implements IInsightFacade {
 				if (!order.dir || !order.keys) {
 					throw new InsightError("ORDER object must have 'dir' and 'keys' properties");
 				}
-				if (order.dir !== "UP" && order.dir !== "DOWN") {
-					throw new InsightError("ORDER dir must be 'UP' or 'DOWN'");
-				}
 				if (!Array.isArray(order.keys) || order.keys.length === 0) {
 					throw new InsightError("ORDER keys must be a non-empty array");
+				}
+				if (order.dir !== "UP" && order.dir !== "DOWN") {
+					throw new InsightError("ORDER dir must be 'UP' or 'DOWN'");
 				}
 				for (const key of order.keys) {
 					if (!optionsClause.COLUMNS.includes(key)) {

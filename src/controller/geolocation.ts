@@ -6,7 +6,7 @@ export interface GeoResponse {
 export async function fetchGeoLocation(address: string): Promise<GeoResponse> {
 	const teamNumber = "084";
 	const encodedAddress = encodeURIComponent(address);
-	console.log(encodedAddress);
+	// console.log(encodedAddress);
 	const url = `http://cs310.students.cs.ubc.ca:11316/api/v1/project_team${teamNumber}/${encodedAddress}`;
 	//curl -i http://cs310.students.cs.ubc.ca:11316/api/v1/project_team084/6245%20Agronomy%20Road%20V6T%201Z4
 
@@ -20,7 +20,7 @@ export async function fetchGeoLocation(address: string): Promise<GeoResponse> {
 		const data: GeoResponse = await response.json();
 		return data;
 	} catch (err: any) {
-		console.error(`Failed to fetch geolocation for ${address}:`, err);
+		// console.error(`Failed to fetch geolocation for ${address}:`, err);
 		return { error: err.message };
 	}
 }

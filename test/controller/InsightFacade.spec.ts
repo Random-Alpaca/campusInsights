@@ -211,7 +211,6 @@ describe("InsightFacade", function () {
 			}
 		});
 		it("should return a thing due to has thing", async function () {
-<<<<<<< HEAD
 			await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
 			const result = await facade.listDatasets();
 			expect(result).has.length(1);
@@ -235,15 +234,6 @@ describe("InsightFacade", function () {
 				expect(listResult).to.be.empty;
 			} catch (err) {
 				expect(err).to.be.instanceof(NotFoundError);
-=======
-			try {
-				await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
-				const result = await facade.listDatasets();
-				expect(result).has.length(1);
-			} catch (err) {
-				expect.fail("should not have thrown!", err);
-				//console.log(err);
->>>>>>> 78353963c3d112d76ddbad5639a0c9acf24f43b6
 			}
 		});
 	});
@@ -519,14 +509,8 @@ describe("InsightFacade", function () {
 
 		before(async function () {
 			facade = new InsightFacade();
-<<<<<<< HEAD
-			rooms = await getContentFromArchives("campus.zip");
-			// Add the datasets to InsightFacade once.
-			// Will *fail* if there is a problem reading ANY dataset.
-=======
-			const rooms: string = await getContentFromArchives("campus.zip");
->>>>>>> 78353963c3d112d76ddbad5639a0c9acf24f43b6
-			const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms)];
+			const rom: string = await getContentFromArchives("campus.zip");
+			const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", rom, InsightDatasetKind.Rooms)];
 
 			try {
 				await Promise.all(loadDatasetPromises);

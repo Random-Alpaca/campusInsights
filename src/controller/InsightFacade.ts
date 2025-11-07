@@ -158,84 +158,69 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
-	try {
-		await Promise.all([
-			fs.ensureDir(SECTION_DATA_DIR),
-			fs.ensureDir(ROOM_DATA_DIR),
-		]);
+		try {
+			await Promise.all([fs.ensureDir(SECTION_DATA_DIR), fs.ensureDir(ROOM_DATA_DIR)]);
 
-		const [sectionDatasets, roomDatasets] = await Promise.all([
-			this.listSectionDatasets(),
-			this.listRoomDatasets(),
-		]);
+			const [sectionDatasets, roomDatasets] = await Promise.all([this.listSectionDatasets(), this.listRoomDatasets()]);
 
-		// Combine both lists
-		return [...sectionDatasets, ...roomDatasets];
-	} catch (err: any) {
-		throw new InsightError(`Failed to list datasets: ${err.message || err}`);
+			// Combine both lists
+			return [...sectionDatasets, ...roomDatasets];
+		} catch (err: any) {
+			throw new InsightError(`Failed to list datasets: ${err.message || err}`);
+		}
 	}
-}
 
-/**
- * Helper to list section datasets safely.
- */
-private async listSectionDatasets(): Promise<InsightDataset[]> {
-	try {
-		const files = await fs.readdir(SECTION_DATA_DIR);
-		const results = await Promise.all(
-			files.map((f) =>
-				this.loadDatasetFile(SECTION_DATA_DIR, f, InsightDatasetKind.Sections)
-			)
-		);
-		return results.filter((d): d is InsightDataset => d !== null);
-	} catch {
-		// No files or folder missing → return empty list
-		return [];
+	/**
+	 * Helper to list section datasets safely.
+	 */
+	private async listSectionDatasets(): Promise<InsightDataset[]> {
+		try {
+			const files = await fs.readdir(SECTION_DATA_DIR);
+			const results = await Promise.all(
+				files.map(async (f) => this.loadDatasetFile(SECTION_DATA_DIR, f, InsightDatasetKind.Sections))
+			);
+			return results.filter((d): d is InsightDataset => d !== null);
+		} catch {
+			// No files or folder missing → return empty list
+			return [];
+		}
 	}
-}
 
-/**
- * Helper to list room datasets safely.
- */
-private async listRoomDatasets(): Promise<InsightDataset[]> {
-	try {
-		const files = await fs.readdir(ROOM_DATA_DIR);
-		const results = await Promise.all(
-			files.map((f) =>
-				this.loadDatasetFile(ROOM_DATA_DIR, f, InsightDatasetKind.Rooms)
-			)
-		);
-		return results.filter((d): d is InsightDataset => d !== null);
-	} catch {
-		// No files or folder missing → return empty list
-		return [];
+	/**
+	 * Helper to list room datasets safely.
+	 */
+	private async listRoomDatasets(): Promise<InsightDataset[]> {
+		try {
+			const files = await fs.readdir(ROOM_DATA_DIR);
+			const results = await Promise.all(
+				files.map(async (f) => this.loadDatasetFile(ROOM_DATA_DIR, f, InsightDatasetKind.Rooms))
+			);
+			return results.filter((d): d is InsightDataset => d !== null);
+		} catch {
+			// No files or folder missing → return empty list
+			return [];
+		}
 	}
-}
 
-/**
- * Shared helper for reading and parsing one dataset file.
- */
-private async loadDatasetFile(
-	dir: string,
-	file: string,
-	kind: InsightDatasetKind
-): Promise<InsightDataset | null> {
-	try {
-		const data = await fs.readFile(`${dir}/${file}`, "utf-8");
-		const parsed = JSON.parse(data);
-		if (!parsed.InsightDataset) return null;
+	/**
+	 * Shared helper for reading and parsing one dataset file.
+	 */
+	private async loadDatasetFile(dir: string, file: string, kind: InsightDatasetKind): Promise<InsightDataset | null> {
+		try {
+			const data = await fs.readFile(`${dir}/${file}`, "utf-8");
+			const parsed = JSON.parse(data);
+			if (!parsed.InsightDataset) return null;
 
-		const info = parsed.InsightDataset;
-		return {
-			id: info.id,
-			kind,
-			numRows: info.numRow,
-		};
-	} catch {
-		return null;
+			const info = parsed.InsightDataset;
+			return {
+				id: info.id,
+				kind,
+				numRows: info.numRow,
+			};
+		} catch {
+			return null;
+		}
 	}
-}
-
 
 	// ---------- Helpers ----------
 
@@ -563,10 +548,11 @@ private async loadDatasetFile(
 
 		try {
 			let datasetPath: string | null = null;
-
-			if (await fs.pathExists(sectionPath)) {
+			const resolver = await fs.pathExists(sectionPath);
+			const resolverRoom = await fs.pathExists(roomPath);
+			if (resolver) {
 				datasetPath = sectionPath;
-			} else if (await fs.pathExists(roomPath)) {
+			} else if (resolverRoom) {
 				datasetPath = roomPath;
 			} else {
 				throw new InsightError(`Dataset ${datasetId} not found in either sections or rooms directory`);

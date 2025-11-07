@@ -158,37 +158,84 @@ export default class InsightFacade implements IInsightFacade {
 	}
 
 	public async listDatasets(): Promise<InsightDataset[]> {
-		try {
-			await Promise.all([fs.ensureDir(SECTION_DATA_DIR), fs.ensureDir(ROOM_DATA_DIR)]);
-			const [sectionFiles, roomFiles] = await Promise.all([fs.readdir(SECTION_DATA_DIR), fs.readdir(ROOM_DATA_DIR)]);
+	try {
+		await Promise.all([
+			fs.ensureDir(SECTION_DATA_DIR),
+			fs.ensureDir(ROOM_DATA_DIR),
+		]);
 
-			const loadDatasetFile = async (
-				dir: string,
-				file: string,
-				kind: InsightDatasetKind
-			): Promise<InsightDataset | null> => {
-				const data = await fs.readFile(`${dir}/${file}`, "utf-8");
-				const parsed = JSON.parse(data);
-				if (!parsed.InsightDataset) return null;
-				const info = parsed.InsightDataset;
-				return {
-					id: info.id,
-					kind: kind,
-					numRows: info.numRow,
-				};
-			};
+		const [sectionDatasets, roomDatasets] = await Promise.all([
+			this.listSectionDatasets(),
+			this.listRoomDatasets(),
+		]);
 
-			const sectionPromises = sectionFiles.map(async (f) =>
-				loadDatasetFile(SECTION_DATA_DIR, f, InsightDatasetKind.Sections)
-			);
-			const roomPromises = roomFiles.map(async (f) => loadDatasetFile(ROOM_DATA_DIR, f, InsightDatasetKind.Rooms));
-
-			const all = await Promise.all([...sectionPromises, ...roomPromises]);
-			return all.filter((d): d is InsightDataset => d !== null);
-		} catch (err: any) {
-			throw new InsightError(`Failed to list datasets: ${err.message || err}`);
-		}
+		// Combine both lists
+		return [...sectionDatasets, ...roomDatasets];
+	} catch (err: any) {
+		throw new InsightError(`Failed to list datasets: ${err.message || err}`);
 	}
+}
+
+/**
+ * Helper to list section datasets safely.
+ */
+private async listSectionDatasets(): Promise<InsightDataset[]> {
+	try {
+		const files = await fs.readdir(SECTION_DATA_DIR);
+		const results = await Promise.all(
+			files.map((f) =>
+				this.loadDatasetFile(SECTION_DATA_DIR, f, InsightDatasetKind.Sections)
+			)
+		);
+		return results.filter((d): d is InsightDataset => d !== null);
+	} catch {
+		// No files or folder missing → return empty list
+		return [];
+	}
+}
+
+/**
+ * Helper to list room datasets safely.
+ */
+private async listRoomDatasets(): Promise<InsightDataset[]> {
+	try {
+		const files = await fs.readdir(ROOM_DATA_DIR);
+		const results = await Promise.all(
+			files.map((f) =>
+				this.loadDatasetFile(ROOM_DATA_DIR, f, InsightDatasetKind.Rooms)
+			)
+		);
+		return results.filter((d): d is InsightDataset => d !== null);
+	} catch {
+		// No files or folder missing → return empty list
+		return [];
+	}
+}
+
+/**
+ * Shared helper for reading and parsing one dataset file.
+ */
+private async loadDatasetFile(
+	dir: string,
+	file: string,
+	kind: InsightDatasetKind
+): Promise<InsightDataset | null> {
+	try {
+		const data = await fs.readFile(`${dir}/${file}`, "utf-8");
+		const parsed = JSON.parse(data);
+		if (!parsed.InsightDataset) return null;
+
+		const info = parsed.InsightDataset;
+		return {
+			id: info.id,
+			kind,
+			numRows: info.numRow,
+		};
+	} catch {
+		return null;
+	}
+}
+
 
 	// ---------- Helpers ----------
 

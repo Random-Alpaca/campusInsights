@@ -209,27 +209,29 @@ describe("InsightFacade", function () {
 			await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
 			const result = await facade.listDatasets();
 			expect(result).has.length(1);
-
 		});
 		it("should return one things in each sections and rooms folder", async function () {
 			await facade.addDataset("course125", sections, InsightDatasetKind.Sections);
 			await facade.addDataset("room123", rooms, InsightDatasetKind.Rooms);
 			const result = await facade.listDatasets();
 			expect(result).has.length(2);
-
 		});
-		it ("should return one room", async function () {
+		it("should return one room", async function () {
 			await facade.addDataset("room123", rooms, InsightDatasetKind.Rooms);
 			const result = await facade.listDatasets();
 			expect(result).has.length(1);
 		});
-		it ("should return empty list after removing the only dataset", async function () {
-			await facade.addDataset("section1", rooms, InsightDatasetKind.Rooms);
-			const result = await facade.removeDataset("room123");
-			expect(result).to.equal("room123");
-			const listResult = await facade.listDatasets();
-			expect(listResult).to.be.empty;
+		it("should throw an error when removing a non-existent dataset", async function () {
+			try {
+				await facade.addDataset("section1", rooms, InsightDatasetKind.Rooms);
+				await facade.removeDataset("room123");
+				const listResult = await facade.listDatasets();
+				expect(listResult).to.be.empty;
+			} catch (err) {
+				expect(err).to.be.instanceof(NotFoundError);
+			}
 		});
+	});
 
 	describe("RemoveDataset", function () {
 		beforeEach(async function () {
@@ -502,10 +504,10 @@ describe("InsightFacade", function () {
 
 		before(async function () {
 			facade = new InsightFacade();
-			sections = await getContentFromArchives("campus.zip");
+			rooms = await getContentFromArchives("campus.zip");
 			// Add the datasets to InsightFacade once.
 			// Will *fail* if there is a problem reading ANY dataset.
-			const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", sections, InsightDatasetKind.Rooms)];
+			const loadDatasetPromises: Promise<string[]>[] = [facade.addDataset("rooms", rooms, InsightDatasetKind.Rooms)];
 
 			try {
 				await Promise.all(loadDatasetPromises);

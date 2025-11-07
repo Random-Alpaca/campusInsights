@@ -29,7 +29,7 @@ function getDescendantsByNodeName(node: any, nName: string, found: any[] = []): 
 // return string of text content
 function getTextContent(node: any): string {
 	if (!node) return "";
-	if (node.nodeName === "#text" && node.value.trim().length > 0) {
+	if (node.nodeName === "#text") {
 		return node.value.trim();
 	}
 	if (node.childNodes) {
@@ -127,13 +127,13 @@ export async function extractFileTableData(fileTable: any, building: Building): 
 		const furniture = getTextFromChildNodes(cells, "views-field-field-room-furniture");
 		const roomType = getTextFromChildNodes(cells, "views-field-field-room-type");
 		const href = getHrefByClass(cells, "views-field-nothing");
-
-		if (roomNumber && capacity && furniture && roomType && href) {
+1
+		if (roomNumber && capacity  && furniture && roomType && href) {
 			data.push({
 				fullname: building.fullname,
 				shortname: building.shortname,
 				number: roomNumber,
-				name: `${building.shortname}-${roomNumber}`,
+				name: `${building.shortname}_${roomNumber}`,
 				address: building.address,
 				lat: Number(geo.lat),
 				lon: Number(geo.lon),
@@ -149,14 +149,14 @@ export async function extractFileTableData(fileTable: any, building: Building): 
 }
 
 // === Helper functions for specific class lookups ===
-function getTextFromChildNodes(cells: any[], className: string): string {
+function getTextFromChildNodes(cells: any[], className: string): string | null {
 	for (const cell of cells) {
 		const c = cell.attrs?.find((a: any) => a.name === "class")?.value || "";
-		if (c.split(" ").includes(className) || c.includes(className)) {
+		if (c.split(" ").includes(className) ) {
 			return getTextContent(cell);
 		}
 	}
-	return "";
+	return null;
 }
 
 function getHrefByClass(cells: any[], className: string): string {

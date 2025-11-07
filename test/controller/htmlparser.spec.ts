@@ -107,6 +107,11 @@ describe("htmlparser.ts", () => {
 			fullname: "Hugh Dempster Pavilion",
 			address: "6245 Agronomy Road V6T 1Z4",
 		};
+		const buildingAlrd = {
+			shortname: "ALRD",
+			fullname: "Allard Hall",
+			address: "1822 East Mall",
+		};
 		const noneBuilding = {
 			shortname: "CPSC",
 			fullname: "ICICS",
@@ -135,6 +140,81 @@ describe("htmlparser.ts", () => {
         </tbody>
       </table>`;
 
+		const alrd = `
+	  <table>
+        <thead>
+            <tr>
+                <th class="views-field-field-room-number">Room</th>
+                <th class="views-field-field-room-capacity">Capacity</th>
+                <th class="views-field-field-room-furniture">Furniture</th>
+                <th class="views-field-field-room-type">Type</th>
+                <th class="views-field-nothing">Link</th>
+            </tr>
+        </thead>
+        <tbody>
+	  <tr class="odd views-row-first">
+                  <td class="views-field views-field-field-room-number">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-105" title="Room Details">105</a>          </td>
+                  <td class="views-field views-field-field-room-capacity">
+            94          </td>
+                  <td class="views-field views-field-field-room-furniture">
+            Classroom-Fixed Tables/Movable Chairs          </td>
+                  <td class="views-field views-field-field-room-type">
+            Case Style          </td>
+                  <td class="views-field views-field-nothing">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-105">More info</a>          </td>
+              </tr>
+          <tr class="even">
+                  <td class="views-field views-field-field-room-number">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-112" title="Room Details">112</a>          </td>
+                  <td class="views-field views-field-field-room-capacity">
+            20          </td>
+                  <td class="views-field views-field-field-room-furniture">
+            Classroom-Movable Tables &amp; Chairs          </td>
+                  <td class="views-field views-field-field-room-type">
+            Open Design General Purpose          </td>
+                  <td class="views-field views-field-nothing">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-112">More info</a>          </td>
+              </tr>
+          <tr class="odd">
+                  <td class="views-field views-field-field-room-number">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-113" title="Room Details">113</a>          </td>
+                  <td class="views-field views-field-field-room-capacity">
+            20          </td>
+                  <td class="views-field views-field-field-room-furniture">
+            Classroom-Movable Tables &amp; Chairs          </td>
+                  <td class="views-field views-field-field-room-type">
+            Open Design General Purpose          </td>
+                  <td class="views-field views-field-nothing">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-113">More info</a>          </td>
+              </tr>
+          <tr class="even">
+                  <td class="views-field views-field-field-room-number">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-121" title="Room Details">121</a>          </td>
+                  <td class="views-field views-field-field-room-capacity">
+            50          </td>
+                  <td class="views-field views-field-field-room-furniture">
+            Classroom-Fixed Tables/Movable Chairs          </td>
+                  <td class="views-field views-field-field-room-type">
+            Case Style          </td>
+                  <td class="views-field views-field-nothing">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-121">More info</a>          </td>
+              </tr>
+          <tr class="odd views-row-last">
+                  <td class="views-field views-field-field-room-number">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-B101" title="Room Details">B101</a>          </td>
+                  <td class="views-field views-field-field-room-capacity">
+            44          </td>
+                  <td class="views-field views-field-field-room-furniture">
+            Classroom-Fixed Tables/Movable Chairs          </td>
+                  <td class="views-field views-field-field-room-type">
+            Open Design General Purpose          </td>
+                  <td class="views-field views-field-nothing">
+            <a href="http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-B101">More info</a>          </td>
+              </tr>
+      </tbody>
+	  </table>`;
+
 		it("should extract a room with geolocation", async () => {
 			const parsed = htmlParser(validTable);
 			const table = getFileTableNode(parsed)!;
@@ -144,13 +224,33 @@ describe("htmlparser.ts", () => {
 				fullname: "Hugh Dempster Pavilion",
 				shortname: "HDP",
 				number: "110",
-				name: "HDP-110",
+				name: "HDP_110",
 				address: "6245 Agronomy Road V6T 1Z4",
 				lat: 49.26125,
 				lon: -123.24807,
 				seats: 120,
 				furniture: "Fixed Tables",
 				type: "Tiered",
+				href: "./room",
+			});
+		});
+		it("should extract multiple rooms with geolocation", async () => {
+			const parsed = htmlParser(alrd);
+			const table = getFileTableNode(parsed)!;
+			const rooms = await extractFileTableData(table, buildingAlrd);
+			expect(rooms).to.have.lengthOf(5);
+			expect(rooms[0]).to.include({
+				fullname: "Allard Hall",
+				shortname: "ALRD",
+				number: "105",
+				name: "ALRD_105",
+				address: "1822 East Mall",
+				lat: 49.2699,
+				lon: -123.25318,
+				seats: 94,
+				furniture: "Classroom-Fixed Tables/Movable Chairs",
+				type: "Case Style",
+				href: "http://students.ubc.ca/campus/discover/buildings-and-classrooms/room/ALRD-105",
 			});
 		});
 

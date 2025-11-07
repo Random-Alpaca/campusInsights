@@ -523,5 +523,9 @@ describe("InsightFacade", function () {
 		it("[valid/roomsBasic.json] roomsBasic", checkQuery);
 		it("[valid/dMPMore20.json] DMP More 20", checkQuery);
 		it("[valid/downSortTransform.json] Down Sort Transform", checkQuery);
+		it("[invalid/invalidEmptyOrder.json] invalid empty order", checkQuery);
+		it("[invalid/invalidSideOrder.json] invalid side order", checkQuery);
+		it("[invalid/invalidTransformationArray.json] invalid transformation array", checkQuery);
+		it("[invalid/invalidTransformationObjects.json] invalid transformation objects", checkQuery);
 	});
 });

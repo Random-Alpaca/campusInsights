@@ -8,6 +8,7 @@ export interface GeoResponse {
 export async function fetchGeoLocation(address: string): Promise<GeoResponse> {
 	const teamNumber = "084";
 	const encodedAddress = encodeURIComponent(address);
+
 	const url = `http://cs310.students.cs.ubc.ca:11316/api/v1/project_team${teamNumber}/${encodedAddress}`;
 	try {
 		const response = await fetch(url);

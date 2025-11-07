@@ -516,10 +516,11 @@ export default class InsightFacade implements IInsightFacade {
 
 		try {
 			let datasetPath: string | null = null;
-
-			if (await fs.pathExists(sectionPath)) {
+			const resolver = await fs.pathExists(sectionPath);
+			const resolverRoom = await fs.pathExists(roomPath);
+			if (resolver) {
 				datasetPath = sectionPath;
-			} else if (await fs.pathExists(roomPath)) {
+			} else if (resolverRoom) {
 				datasetPath = roomPath;
 			} else {
 				throw new InsightError(`Dataset ${datasetId} not found in either sections or rooms directory`);

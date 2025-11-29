@@ -1,0 +1,45 @@
+<svg width="320" height="320" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="40" cy="40" r="36" fill="#fafafa"></circle>
+
+  <!-- Potato body -->
+  <ellipse cx="36" cy="40" rx="16" ry="22" fill="#ffffff" stroke="#292929" stroke-width="3"></ellipse>
+
+  <!-- Blush -->
+  <circle cx="29" cy="42" r="3.5" fill="#5fdade"></circle>
+  <circle cx="43" cy="42" r="3.5" fill="#5fdade"></circle>
+
+  <!-- Eyes -->
+  <circle cx="31" cy="36" r="2.2" fill="#292929"></circle>
+  <circle cx="41" cy="36" r="2.2" fill="#292929"></circle>
+
+  <!-- Smile -->
+  <path d="M33 40 C35 44 37 44 39 40" fill="none" stroke="#292929" stroke-width="2.5" stroke-linecap="round"></path>
+
+  <!-- Freckles -->
+  <circle cx="34" cy="30" r="1.2" fill="#757575"></circle>
+  <circle cx="39" cy="32" r="1.2" fill="#757575"></circle>
+  <circle cx="32" cy="48" r="1.2" fill="#757575"></circle>
+
+  <!-- Arms -->
+  <path d="M27 44 C23 46 21 48 20 50" fill="none" stroke="#292929" stroke-width="2.5" stroke-linecap="round"></path>
+  <path d="M45 44 C49 44 52 43 55 42" fill="none" stroke="#292929" stroke-width="2.5" stroke-linecap="round"></path>
+
+  <!-- Chart -->
+  <rect x="52" y="26" width="18" height="14" rx="3" ry="3" fill="#ffffff" stroke="#1d7578" stroke-width="2"></rect>
+
+  <!-- Chart grid -->
+  <line x1="54" y1="37" x2="68" y2="37" stroke="#e5e5e5" stroke-width="1.5"></line>
+  <line x1="54" y1="33" x2="68" y2="33" stroke="#e5e5e5" stroke-width="1.5"></line>
+  <line x1="58" y1="28" x2="58" y2="38.5" stroke="#e5e5e5" stroke-width="1.5"></line>
+  <line x1="63" y1="28" x2="63" y2="38.5" stroke="#e5e5e5" stroke-width="1.5"></line>
+
+  <!-- Chart line -->
+  <path d="M55 36 L59 34 L62 32 L66 29.5" fill="none" stroke="#32bbbf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+
+  <!-- Peak point -->
+  <circle cx="66" cy="29.5" r="2" fill="#2aa4a8"></circle>
+
+  <!-- Shadow -->
+  <ellipse cx="36" cy="60" rx="18" ry="5" fill="rgba(0,0,0,0.10)"></ellipse>
+</svg>

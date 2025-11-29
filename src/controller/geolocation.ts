@@ -16,7 +16,7 @@ export async function fetchGeoLocation(address: string): Promise<GeoResponse> {
 			throw new Error(`HTTP error: ${response.status}`);
 		}
 
-		const data: GeoResponse = await response.json();
+		const data: GeoResponse = (await response.json()) as GeoResponse;
 		return data;
 	} catch (err: any) {
 		return { error: err.message };

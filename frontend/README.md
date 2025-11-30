@@ -17,5 +17,5 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## How to start the server:
 
-Run npm run dev in the frontend folder
-Then, run yarn start at the project source level directory
+Use script 'npm run dev' in the frontend folder
+Then, use the script 'yarn start' at the project source level directory

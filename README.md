@@ -37,6 +37,11 @@ In the project folder:
 
 If you are curious, some of these commands are actually shortcuts defined in [package.json -> scripts](./package.json).
 
+## Running UI Element
+
+Use script 'npm run dev' in the frontend folder
+Then, use the script 'yarn start' at the project source level directory
+
 ## Running and testing from an IDE
 
 IntelliJ Ultimate should be automatically configured the first time you open the project (IntelliJ Ultimate is a free download through the [JetBrains student program](https://www.jetbrains.com/community/education/#students/)).

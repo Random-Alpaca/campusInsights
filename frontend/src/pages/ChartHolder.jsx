@@ -8,7 +8,7 @@ export default function ChartHolder({ refreshFlag }) {
 	const [activeTab, setActiveTab] = useState("avgByYear");
 
 	return (
-		<div className="mt-12 max-w-5xl mx-auto bg-light-green rounded-lg">
+		<div className="mt-12 max-w-5xl mx-auto bg-white rounded-lg">
 			<h2 className="text-2xl font-semibold text-dark mb-4">Insights Dashboard</h2>
 
 			{/* Tabs */}

@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Heading 1 (Instrument Sans, black) */
+  .heading-1 {
+    @apply font-instrument font-medium text-h1 text-black text-left;
+  }
+  @screen md {
+    .heading-1 {
+      font-size: 42px; /* matches breakpoint 810+ */
+    }
+  }
+  @screen xl {
+    .heading-1 {
+      font-size: 54px; /* matches breakpoint 1100+ */
+    }
+  }
+
+  /* Heading 2 (Instrument Sans, black) */
+  .heading-2 {
+    @apply font-instrument font-medium text-h2 text-black text-left;
+  }
+  @screen md {
+    .heading-2 {
+      font-size: 38px;
+    }
+  }
+  @screen xl {
+    .heading-2 {
+      font-size: 46px;
+    }
+  }
+
+  /* Heading 3 (Satoshi, black) */
+  .heading-3 {
+    @apply font-satoshi font-medium text-h3 text-black text-left;
+  }
+
+  /* Heading 4 (Satoshi, black) */
+  .heading-4 {
+    @apply font-satoshi font-medium text-h4 text-black text-left;
+  }
+
+  /* Heading 5 (Satoshi, dark #292929) */
+  .heading-5 {
+    @apply font-satoshi font-medium text-h5 text-dark text-left;
+  }
+
+  /* Heading 6 (Satoshi, dark #292929) */
+  .heading-6 {
+    @apply font-satoshi font-medium text-h6 text-dark text-left;
+  }
+
+  /* Body text scales */
+
+  /* Text 28 – dark */
+  .body-28 {
+    @apply font-satoshi font-medium text-text-28 text-dark text-left;
+  }
+
+  /* Text 24 – black, centered */
+  .body-24 {
+    @apply font-satoshi font-medium text-text-24 text-black text-center;
+  }
+
+  /* Text 22 – light grey */
+  .body-22 {
+    @apply font-satoshi font-medium text-text-22 text-light-grey text-left;
+  }
+
+  /* Text 20 – grey */
+  .body-20 {
+    @apply font-satoshi font-medium text-text-20 text-grey text-left;
+  }
+
+  /* Text 18 – light grey, centered */
+  .body-18 {
+    @apply font-satoshi font-medium text-text-18 text-light-grey text-center;
+  }
+
+  /* Text 16 – dark */
+  .body-16 {
+    @apply font-satoshi font-medium text-text-16 text-dark text-left;
+  }
+
+  /* Text 14 – white (for dark backgrounds) */
+  .body-14 {
+    @apply font-satoshi font-medium text-text-14 text-white text-left;
+  }
+}

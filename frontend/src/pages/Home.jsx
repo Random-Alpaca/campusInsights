@@ -5,14 +5,13 @@ export default function Home() {
 			<div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
 				<div className="space-y-6">
 					<h1 className="font-instrument font-medium text-h1 text-dark leading-tight">
-						Unlock Insights
+						potatoInsight™
 						<br className="hidden md:block" />
-						That Drive Success
+						For students, by students.
 					</h1>
 
 					<p className="font-satoshi text-text-22 text-light-grey max-w-lg">
-						Transform raw data into clear, actionable insights. Seamlessly integrate, visualize, and make decisions with
-						confidence.
+						Learn about UBC course trends, professor ratings, and more!
 					</p>
 
 					<div className="flex items-center gap-4 pt-4">
